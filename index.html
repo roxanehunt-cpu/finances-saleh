@@ -565,6 +565,123 @@ body{font-weight:400}
 #printArea{display:none}
 @media print{ body>*:not(#printArea){display:none !important} #printArea{display:block !important; padding:16px; background:#fff; color:#111} }
 @media (max-width:640px){ .chstats{grid-template-columns:1fr 1fr} .rp-k{grid-template-columns:1fr 1fr} }
+/* ===== Habillage premium ===== */
+:root{ --royal:#0B4AA8; --cyan:#2ED3FF; --night:#0A2D5B; --radius:16px;
+  --card-shadow:0 1px 2px rgba(10,45,91,.05), 0 10px 28px -14px rgba(10,45,91,.22); --glow:0 8px 22px -8px rgba(0,123,255,.55); }
+:root[data-theme="dark"]{ --card-shadow:0 1px 2px rgba(0,0,0,.35), 0 12px 30px -16px rgba(0,0,0,.7); }
+body{background:radial-gradient(1200px 500px at 85% -10%, rgba(46,211,255,.07), transparent 60%), var(--bg); -webkit-font-smoothing:antialiased}
+.panel,.kc{border-radius:16px; border:1px solid var(--line); box-shadow:var(--card-shadow); transition:transform .25s ease, box-shadow .25s ease, border-color .25s}
+.panel:hover,.kc:hover{box-shadow:0 1px 2px rgba(10,45,91,.06), 0 16px 34px -14px rgba(10,45,91,.28); border-color:var(--line-strong)}
+.kc{background:linear-gradient(160deg,var(--surface) 0%, var(--kc2) 100%)}
+.kc .val{letter-spacing:-.02em}
+.panel-head h2{font-size:15.5px; letter-spacing:-.01em}
+.btn:not(.secondary):not(.danger){background:linear-gradient(135deg,var(--royal),#0A7BFF 70%,#2ED3FF 130%); border-color:transparent; color:#fff; box-shadow:var(--glow); transition:transform .15s, filter .2s, box-shadow .2s}
+.btn:not(.secondary):not(.danger):hover{filter:brightness(1.07); transform:translateY(-1px); border-color:transparent; background:linear-gradient(135deg,var(--royal),#0A7BFF 70%,#2ED3FF 130%)}
+.btn:not(.secondary):not(.danger):active{transform:translateY(0)}
+.btn.secondary{border-radius:10px} .btn.secondary:hover{border-color:var(--accent-hi)}
+.btn:disabled{opacity:.45; box-shadow:none; transform:none}
+.side{background:linear-gradient(185deg,#06101C 0%, #0A2D5B 210%) !important; border-right:1px solid rgba(46,211,255,.08)}
+.side::before{content:""; position:absolute; inset:0; background:radial-gradient(260px 180px at 20% 0%, rgba(46,211,255,.12), transparent 70%); pointer-events:none}
+.nav button{border-radius:11px; transition:background .2s, color .2s, transform .2s}
+.nav button:hover{transform:translateX(2px)}
+.nav button.active{background:linear-gradient(90deg,rgba(11,74,168,.85),rgba(0,123,255,.45)) !important; color:#fff !important; box-shadow:0 6px 18px -8px rgba(0,123,255,.7), inset 3px 0 0 var(--cyan) !important}
+.newbtn{background:linear-gradient(135deg,#0B4AA8,#0A7BFF) !important; box-shadow:var(--glow) !important; border:0 !important; border-radius:12px !important; height:40px}
+.topbar{backdrop-filter:blur(14px) saturate(1.4); -webkit-backdrop-filter:blur(14px) saturate(1.4)}
+#main > *{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+#main > *:nth-child(2){animation-delay:.04s} #main > *:nth-child(3){animation-delay:.08s}
+@keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){ #main > *{animation:none} .panel,.kc,.nav button,.btn{transition:none} }
+:focus-visible{outline:2px solid var(--cyan); outline-offset:2px; border-radius:8px}
+/* Carte patrimoine */
+.heroRow{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:16px}
+.hero{position:relative; overflow:hidden; border-radius:20px; padding:26px 28px; color:#fff; min-height:220px; display:flex; flex-direction:column; justify-content:space-between;
+  background:radial-gradient(520px 260px at 90% -10%, rgba(46,211,255,.35), transparent 65%), linear-gradient(135deg,#071A33 0%, #0A2D5B 45%, #0B4AA8 100%); box-shadow:0 18px 40px -18px rgba(10,45,91,.7); border:1px solid rgba(127,227,255,.18)}
+.hero::after{content:""; position:absolute; right:-40px; top:-30px; width:260px; height:260px; opacity:.09; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Cpath d='M20 30c0-14 12-22 24-14l12 8c12 8 24 0 24-10M80 30c0 14-12 22-24 14l-12-8c-12-8-24 0-24 10' fill='none' stroke='white' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; pointer-events:none}
+.hero-l{position:relative; z-index:1}
+.hero-k{font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:#9FD6EE; font-weight:500}
+.hero-v{font-family:'Inter',sans-serif; font-weight:700; font-size:clamp(32px,4.2vw,46px); letter-spacing:-.03em; margin:6px 0 2px; line-height:1.1}
+.hero-v small{font-size:14px; font-weight:600; margin-left:8px; color:#9FD6EE; letter-spacing:.04em}
+.hero-d{font-size:13.5px; color:#7FE3FF; font-weight:500}
+.hero-mini{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:20px}
+.hero-mini div{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.09); border-radius:12px; padding:9px 11px; backdrop-filter:blur(6px)}
+.hero-mini span{display:flex; align-items:center; gap:6px; font-size:11.5px; color:#B5D5E6} .hero-mini i{width:7px; height:7px; border-radius:50%}
+.hero-mini b{display:block; font-size:13.5px; margin-top:3px; font-weight:650; white-space:nowrap}
+.hero-r{position:absolute; left:0; right:0; bottom:0; width:100%; height:46%; opacity:.9; pointer-events:none; z-index:0}
+.nxt .panel-body{padding-top:6px}
+.nx,.srow{display:grid; grid-template-columns:46px minmax(0,1fr) auto; gap:12px; align-items:center; padding:10px 0; border-top:1px solid var(--line)} .nx:first-child{border-top:0}
+.sd{width:46px; height:46px; border-radius:12px; background:var(--surface-2); display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05}
+.sd b{font-size:16px; font-weight:700} .sd span{font-size:10.5px; color:var(--ink-3); text-transform:uppercase; letter-spacing:.04em} .sd.none b{color:var(--ink-3)}
+.nx.late .sd,.srow.late .sd{background:var(--neg-soft)} .nx.late .sd b,.srow.late .sd b{color:var(--neg)}
+.srow.paid .sd{background:var(--pos-soft)} .srow.paid .sd b{color:var(--pos)}
+.srow{grid-template-columns:46px minmax(0,1fr) auto auto}
+.sl{display:flex; align-items:center; gap:8px; flex-wrap:wrap} .sl i{font-style:normal; font-size:10.5px; padding:2px 8px; border-radius:99px; font-weight:600}
+.ss{font-size:12.5px; color:var(--ink-3); margin-top:2px; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.sa{font-weight:700; font-size:14px; white-space:nowrap} .dotk{width:7px; height:7px; border-radius:50%; display:inline-block}
+.sp{font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px}
+.sp.ok{background:var(--pos-soft); color:var(--pos)} .sp.bad{background:var(--neg-soft); color:var(--neg)} .sp.due{background:var(--accent-soft); color:var(--accent-ink)} .sp.mute{background:var(--surface-2); color:var(--ink-3)}
+.sg + .sg{margin-top:14px} .sgt{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-3); font-weight:600; margin-bottom:2px} .sgt span{background:var(--surface-2); border-radius:99px; padding:1px 8px; margin-left:4px}
+.cal{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px}
+.ch{font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-3); text-align:center; padding:4px 0}
+.cd{position:relative; min-height:68px; border:1px solid var(--line); border-radius:12px; background:var(--surface); padding:6px 7px; text-align:left; display:flex; flex-direction:column; justify-content:space-between; cursor:pointer; color:var(--ink); font-family:inherit; transition:transform .15s, border-color .15s, background .15s}
+.cd.off{border:0; background:transparent; cursor:default; min-height:0}
+.cd:not(.off):hover{border-color:var(--accent-hi); transform:translateY(-1px)}
+.cd .dn{font-size:12.5px; font-weight:600; color:var(--ink-2)} .cd .dots{display:flex; gap:3px} .cd .dots i{width:7px; height:7px; border-radius:50%} .cd .dt{font-size:10.5px; color:var(--ink-3); font-weight:600}
+.cd.has{background:linear-gradient(160deg,var(--surface),var(--surface-2))} .cd.late{border-color:var(--neg)} .cd.done{opacity:.8}
+.cd.today{border-color:var(--cyan); box-shadow:0 0 0 2px rgba(46,211,255,.25)} .cd.today .dn{color:var(--accent-ink)}
+.cd.sel{background:var(--accent-soft); border-color:var(--accent-hi)}
+.cal-leg{display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; font-size:12px; color:var(--ink-3)} .cal-leg span{display:flex; align-items:center; gap:6px} .cal-leg i{width:8px; height:8px; border-radius:50%}
+.am-k{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:12px}
+.am-k div{background:var(--surface-2); border-radius:12px; padding:10px 12px} .am-k span{display:block; font-size:11.5px; color:var(--ink-3)} .am-k b{font-size:14px}
+.al.warn{background:var(--warn-soft)} .al.warn .ad{background:var(--warn)}
+@media (max-width:899px){ .heroRow{grid-template-columns:1fr} .am-k{grid-template-columns:1fr 1fr} .hero-mini{grid-template-columns:1fr 1fr} .srow{grid-template-columns:46px minmax(0,1fr) auto} .srow .sx{grid-column:2 / -1} }
+@media (max-width:520px){ .hero{padding:20px 18px; min-height:0} .cd{min-height:52px; padding:5px} .cd .dt{display:none} .cal{gap:4px} .hero-r{height:38%} }
+@media print{ .hero{box-shadow:none} }
+.heroRow{align-items:stretch} .hero{min-height:0}
+.dgrid.ech{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:16px; align-items:start}
+.sx .btn{white-space:nowrap} .sl b{overflow-wrap:normal}
+@media (max-width:1100px){ .dgrid.ech{grid-template-columns:1fr} }
+
+.seg{display:inline-flex; gap:4px; padding:4px; background:var(--surface-2); border:1px solid var(--line); border-radius:14px; align-self:flex-start; max-width:100%; overflow-x:auto}
+.seg button{border:0; background:transparent; color:var(--ink-2); font:600 13px 'Inter',sans-serif; padding:9px 16px; border-radius:10px; cursor:pointer; white-space:nowrap; transition:background .2s,color .2s,box-shadow .2s}
+.seg button:hover{color:var(--ink)} .seg button.on{background:var(--surface); color:var(--accent-ink); box-shadow:0 2px 8px -2px rgba(10,45,91,.25)}
+.dash{gap:20px}
+.hero{padding:30px 32px; min-height:250px}
+.hero-v{font-size:clamp(36px,4.6vw,54px)}
+.hero-mini div{padding:11px 13px; background:rgba(255,255,255,.08)}
+.hero-r{height:52%}
+.hero .hero-grid{position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px); background-size:100% 34px; mask-image:linear-gradient(to top,#000,transparent 75%); -webkit-mask-image:linear-gradient(to top,#000,transparent 75%); pointer-events:none}
+.kc{padding:18px 20px} .kc .lab{font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); font-weight:600}
+.panel-head{padding:18px 22px 6px} .panel-body{padding:12px 22px 22px}
+.nxt{background:linear-gradient(180deg,var(--surface),var(--surface-2))}
+.lnk{font-size:12.5px; font-weight:600; color:var(--accent-ink); text-decoration:none; padding:5px 10px; border-radius:99px; background:var(--accent-soft)}
+.srow{border-radius:12px; padding:10px 8px; border-top:0; transition:background .15s} .srow:hover{background:var(--surface-2)}
+.sx .btn.sm{padding:7px 12px; border-radius:9px; font-size:12px}
+.cd{min-height:78px; border-radius:14px} .cd .dn{font-size:13px}
+@media (max-width:520px){ .seg{width:100%} .seg button{flex:1; padding:9px 8px; font-size:12px} .hero-v{font-size:34px} }
+/* ===== Graphiques premium ===== */
+.chart svg{overflow:visible}
+.gl{stroke:var(--line); stroke-dasharray:2 6; stroke-width:1; opacity:.9} .gl0{stroke:var(--line-strong); stroke-width:1}
+.tk{fill:var(--ink-3); font-family:'Inter',sans-serif; font-feature-settings:'tnum'}
+.hit{fill:transparent; cursor:crosshair} .hit:hover{fill:rgba(47,140,255,.06)}
+.xh{stroke:var(--accent-hi); stroke-width:1; stroke-dasharray:3 4; opacity:0; pointer-events:none; transition:opacity .15s}
+.pt{opacity:0; pointer-events:none; transition:opacity .12s}
+.ln.dr{stroke-dasharray:1; stroke-dashoffset:1; animation:draw 1.1s cubic-bezier(.3,.7,.2,1) .05s forwards}
+.fade{animation:fadeIn .9s ease .25s both}
+.pulse{transform-box:fill-box; transform-origin:center; animation:pulse 2.4s ease-in-out infinite}
+.cbar{transform-box:fill-box; transform-origin:50% 100%; animation:grow .75s cubic-bezier(.2,.8,.2,1) both}
+.dseg{transition:stroke-width .2s, filter .2s; animation:fadeIn .8s ease both; cursor:pointer} .dseg.on{stroke-width:26; filter:drop-shadow(0 4px 10px rgba(10,45,91,.35))}
+.ringbg{stroke:var(--surface-2)}
+@keyframes draw{to{stroke-dashoffset:0}} @keyframes fadeIn{from{opacity:0} to{opacity:1}}
+@keyframes grow{from{transform:scaleY(.02); opacity:.2} to{transform:scaleY(1); opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(.8); opacity:.28} 50%{transform:scale(1.5); opacity:0}}
+@media (prefers-reduced-motion:reduce){ .ln.dr{animation:none; stroke-dashoffset:0} .fade,.cbar,.dseg,.pulse{animation:none} }
+.ctip{position:fixed; left:0; top:0; z-index:90; pointer-events:none; opacity:0; min-width:150px; max-width:260px; padding:10px 12px; border-radius:12px; font-size:12.5px; line-height:1.5; color:#EAF4FF;
+  background:rgba(8,26,50,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(46,211,255,.22); box-shadow:0 14px 32px -10px rgba(0,0,0,.55); transition:opacity .12s}
+.ctip b{display:block; font-weight:650; margin-bottom:4px; font-size:13px; color:#fff}
+.ctip div{display:flex; justify-content:space-between; gap:14px} .ctip span{color:#9FB9D3} .ctip em{font-style:normal; font-weight:650; font-family:'Inter',sans-serif; white-space:nowrap}
+.legend{gap:6px 20px; margin-top:12px} .legend i{width:9px; height:9px; border-radius:50%; margin-right:7px}
+.donut-wrap{gap:32px} .donut-legend .sw{border-radius:50%} .donut-legend .li{padding:8px 0}
+.panel-body .chart{padding-top:4px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700&display=swap">
 </head>
@@ -715,12 +832,12 @@ function normalize(s){
     mois:m.mois, statut:m.statut||'L', _u:m._u||0,
     salaire:{nassim:0,roxane:0,...(m.salaire||{})},
     entreeAnnexe:{...(m.entreeAnnexe||{})}, chargesFixes:{...(m.chargesFixes||{})}, chargesVariables:{...(m.chargesVariables||{})},
-    epargne:{nassim:0,roxane:0,both:0,...(m.epargne||{})}
+    epargne:{nassim:0,roxane:0,both:0,...(m.epargne||{})}, paid:{...(m.paid||{})}
   }));
   o.expenses = asArray(o.expenses).map(e=>({id:e.id, date:e.date||'', amount:+e.amount||0, group:e.group||'chargesVariables', cat:e.cat||'', who:e.who||'', note:e.note||'', acc:e.acc||'', _u:e._u||0}));
   o.projects = asArray(o.projects).map(p=>({id:p.id, title:p.title||'', target:p.target||'', img:p.img||'', budget:+p.budget||0, prio:+p.prio||0, acc:p.acc||'', kind:p.kind||'', _u:p._u||0,
-    items:asArray(p.items).map(i=>({id:i.id, label:i.label||'', amount:+i.amount||0, checked:!!i.checked, paid:+i.paid||0, st:i.st||''}))}));
-  o.debts = asArray(o.debts).map(d=>({id:d.id, label:d.label||'', creditor:d.creditor||'', amount:+d.amount||0, monthly:+d.monthly||0, end:d.end||'', _u:d._u||0, pays:asArray(d.pays).map(x=>({id:x.id, date:x.date||'', amount:+x.amount||0, note:x.note||'', acc:x.acc||''}))}));
+    items:asArray(p.items).map(i=>({id:i.id, label:i.label||'', amount:+i.amount||0, checked:!!i.checked, paid:+i.paid||0, st:i.st||'', due:i.due||''}))}));
+  o.debts = asArray(o.debts).map(d=>({id:d.id, label:d.label||'', creditor:d.creditor||'', amount:+d.amount||0, monthly:+d.monthly||0, rate:+d.rate||0, day:+d.day||0, end:d.end||'', _u:d._u||0, pays:asArray(d.pays).map(x=>({id:x.id, date:x.date||'', amount:+x.amount||0, note:x.note||'', acc:x.acc||''}))}));
   o.accounts = asArray(o.accounts).map(a=>({id:a.id, name:a.name||'', bank:a.bank||'', kind:a.kind||'courant', start:+a.start||0, _u:a._u||0, moves:asArray(a.moves).map(x=>({id:x.id, date:x.date||'', amount:+x.amount||0, note:x.note||''}))}));
   const c = o.categories||{};
   o.categories = {};
@@ -1027,11 +1144,12 @@ const ICONS = {
   epargne:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
   comptes:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>',
   analyses:'<path d="M12 3a6 6 0 0 0-3 11.2V17h6v-2.8A6 6 0 0 0 12 3z"/><path d="M9.5 20.5h5"/>',
+  echeancier:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h2M14 15h2"/>',
   bilan:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   projets:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>'
 };
-const TABS = [['synthese','Accueil'],['depenses','Dépenses'],['charges','Charges'],['epargne','Épargne'],['comptes','Comptes'],['projets','Projets'],['bilan','Bilan annuel'],['analyses','Analyses']];
-const TITLES = {synthese:'Accueil', depenses:'Journal des dépenses', charges:'Charges et revenus', epargne:'Épargne', comptes:'Comptes', projets:'Projets communs', bilan:'Bilan annuel', analyses:'Analyses et conseils'};
+const TABS = [['synthese','Accueil'],['depenses','Dépenses'],['charges','Charges'],['epargne','Épargne'],['comptes','Comptes'],['projets','Projets'],['echeancier','Échéancier'],['bilan','Bilan annuel'],['analyses','Analyses']];
+const TITLES = {synthese:'Accueil', depenses:'Journal des dépenses', charges:'Charges et revenus', epargne:'Épargne', comptes:'Comptes', projets:'Projets communs', echeancier:'Échéancier', bilan:'Bilan annuel', analyses:'Analyses et conseils'};
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 
 function toast(msg, err){
@@ -1093,73 +1211,128 @@ function scaleFor(values){
   for(let v=lo; v<=hi+step/2; v+=step) ticks.push(v);
   return {lo, hi, ticks};
 }
+const legendHtml = items => `<div class="legend">${items.map(i=>`<span><i style="background:${i.color}"></i>${esc(i.name)}</span>`).join('')}</div>`;
+
+/* ---------- Graphiques premium ---------- */
+let _cu = 0;
+function smoothPath(pts){
+  const n = pts.length, f = v => v.toFixed(1);
+  if(n<2) return n ? 'M'+f(pts[0][0])+','+f(pts[0][1]) : '';
+  if(n===2) return 'M'+f(pts[0][0])+','+f(pts[0][1])+' L'+f(pts[1][0])+','+f(pts[1][1]);
+  const dx = [], m = [], t = [];
+  for(let i=0;i<n-1;i++){ dx[i] = pts[i+1][0]-pts[i][0] || 1; m[i] = (pts[i+1][1]-pts[i][1])/dx[i]; }
+  t[0] = m[0]; t[n-1] = m[n-2];
+  for(let i=1;i<n-1;i++) t[i] = m[i-1]*m[i]<=0 ? 0 : (m[i-1]+m[i])/2;
+  for(let i=0;i<n-1;i++){ if(m[i]===0){ t[i]=t[i+1]=0; continue; } const a = t[i]/m[i], b = t[i+1]/m[i], s = a*a+b*b; if(s>9){ const k = 3/Math.sqrt(s); t[i] = k*a*m[i]; t[i+1] = k*b*m[i]; } }
+  let d = 'M'+f(pts[0][0])+','+f(pts[0][1]);
+  for(let i=0;i<n-1;i++){ const h = dx[i]/3; d += ` C${f(pts[i][0]+h)},${f(pts[i][1]+t[i]*h)} ${f(pts[i+1][0]-h)},${f(pts[i+1][1]-t[i+1]*h)} ${f(pts[i+1][0])},${f(pts[i+1][1])}`; }
+  return d;
+}
 function axes(W,H,pad,sc,labels,xFor){
   const ih = H-pad.t-pad.b, y = v => pad.t + ih*(sc.hi-v)/(sc.hi-sc.lo);
   let g = '';
   sc.ticks.forEach(t=>{
-    g += `<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(t)}" y2="${y(t)}" class="${t===0?'gl0':'gl'}" stroke-width="1"/>`;
-    g += `<text x="${pad.l-8}" y="${y(t)+4}" text-anchor="end" class="tk" font-size="11">${fmtC(t)}</text>`;
+    g += `<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(t)}" y2="${y(t)}" class="${t===0?'gl0':'gl'}"/>`;
+    g += `<text x="${pad.l-10}" y="${y(t)+4}" text-anchor="end" class="tk" font-size="11">${fmtC(t)}</text>`;
   });
   const n = labels.length, every = Math.max(1, Math.ceil(n*(W<480?38:44)/(W-pad.l-pad.r)));
   labels.forEach((l,i)=>{ if(i%every===0) g += `<text x="${xFor(i)}" y="${H-8}" text-anchor="middle" class="tk" font-size="11">${esc(l)}</text>`; });
   return {g, y};
 }
-const legendHtml = items => `<div class="legend">${items.map(i=>`<span><i style="background:${i.color}"></i>${esc(i.name)}</span>`).join('')}</div>`;
-
+const hitR = (x,w,pad,H,i,tip) => `<rect class="hit" data-i="${i}" data-x="${x.toFixed(1)}" data-tip="${esc(tip)}" x="${(x-w/2).toFixed(1)}" y="${pad.t}" width="${w.toFixed(1)}" height="${H-pad.t-pad.b}"/>`;
 function barsChart(W, labels, tips, series){
-  const H = 240, pad = {l:46, r:8, t:12, b:30}, iw = W-pad.l-pad.r, n = labels.length;
+  const H = 250, pad = {l:48, r:10, t:14, b:30}, iw = W-pad.l-pad.r, n = labels.length, u = ++_cu;
   const sc = scaleFor(series.flatMap(s=>s.values)), gw = iw/n, xc = i => pad.l+gw*i+gw/2;
   const {g, y} = axes(W,H,pad,sc,labels,xc);
-  const bw = Math.max(3, Math.min(20, gw*0.8/series.length)), total = bw*series.length;
+  const bw = Math.max(3, Math.min(18, gw*0.72/series.length)), total = bw*series.length + (series.length-1)*2;
+  const defs = series.map((s,k)=>`<linearGradient id="bg${u}-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.color}"/><stop offset="1" stop-color="${s.color}" stop-opacity=".45"/></linearGradient>`).join('');
   let bars = '', hits = '';
   labels.forEach((_,i)=>{
     series.forEach((s,k)=>{
-      const v = s.values[i], x = xc(i)-total/2+k*bw, y0 = y(0), y1 = y(v);
-      bars += `<rect x="${x.toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${(bw-1).toFixed(1)}" height="${Math.max(0,Math.abs(y1-y0)).toFixed(1)}" rx="1.5" fill="${s.color}"/>`;
+      const v = s.values[i], x = xc(i)-total/2+k*(bw+2), y0 = y(0), y1 = y(v), h = Math.abs(y1-y0); if(h<0.5) return;
+      bars += `<rect class="cbar" style="animation-delay:${i*16}ms" x="${x.toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(bw/2,5,h/2).toFixed(1)}" fill="url(#bg${u}-${k})"/>`;
     });
-    hits += `<rect x="${(pad.l+gw*i).toFixed(1)}" y="${pad.t}" width="${gw.toFixed(1)}" height="${H-pad.t-pad.b}" fill="transparent"><title>${esc(tips[i])}</title></rect>`;
+    hits += hitR(xc(i), gw, pad, H, i, tips[i]);
   });
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique en barres">${g}${bars}${hits}</svg>${legendHtml(series)}`;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique en barres"><defs>${defs}</defs>${g}${bars}<line class="xh" y1="${pad.t}" y2="${H-pad.b}"/>${hits}</svg>${legendHtml(series)}`;
 }
 function linesChart(W, labels, tips, series, projFrom){
-  const H = 240, pad = {l:46, r:12, t:12, b:30}, iw = W-pad.l-pad.r, n = labels.length;
+  const H = 250, pad = {l:48, r:14, t:14, b:30}, iw = W-pad.l-pad.r, n = labels.length, u = ++_cu;
   const sc = scaleFor(series.flatMap(s=>s.values)), gw = iw/n, xc = i => pad.l+gw*i+gw/2;
   const {g, y} = axes(W,H,pad,sc,labels,xc);
-  let paths = '', hits = '';
-  series.forEach(s=>{
-    const pts = s.values.map((v,i)=>[xc(i),y(v)]), k = projFrom==null ? n : projFrom;
-    const seg = (a,b) => pts.slice(a,b).map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-    if(k>0) paths += `<path d="${seg(0,k)}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
-    if(k<n) paths += `<path d="${seg(Math.max(0,k-1),n)}" fill="none" stroke="${s.color}" stroke-width="2" stroke-dasharray="5 4" opacity=".85"/>`;
-    const li = Math.min(k,n)-1; if(li>=0) paths += `<circle cx="${pts[li][0].toFixed(1)}" cy="${pts[li][1].toFixed(1)}" r="3.5" fill="${s.color}"/>`;
+  const base = y(Math.max(0,sc.lo));
+  let defs = '', paths = '', dots = '', hits = '';
+  series.forEach((s,si)=>{
+    const pts = s.values.map((v,i)=>[xc(i),y(v)]), k = projFrom==null ? n : Math.min(n,projFrom);
+    defs += `<linearGradient id="la${u}-${si}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.color}" stop-opacity="${si===0?.28:.12}"/><stop offset="1" stop-color="${s.color}" stop-opacity="0"/></linearGradient>`;
+    if(k>1){ const d = smoothPath(pts.slice(0,k)); if(si===0) paths += `<path class="fade" d="${d} L${pts[k-1][0].toFixed(1)},${base} L${pts[0][0].toFixed(1)},${base} Z" fill="url(#la${u}-${si})"/>`;
+      paths += `<path class="ln dr" pathLength="1" d="${d}" fill="none" stroke="${s.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 3px 6px ${s.color}66)"/>`; }
+    if(k<n) paths += `<path class="fade" d="${smoothPath(pts.slice(Math.max(0,k-1)))}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round" opacity=".9"/>`;
+    const li = Math.min(k,n)-1; if(li>=0) paths += `<circle class="fade" cx="${pts[li][0].toFixed(1)}" cy="${pts[li][1].toFixed(1)}" r="4.5" fill="${s.color}" style="stroke:var(--surface)" stroke-width="2.5"/>`;
+    pts.forEach((p,i)=>{ dots += `<circle class="pt" data-i="${i}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="${s.color}" style="stroke:var(--surface)" stroke-width="2.5"/>`; });
   });
-  labels.forEach((_,i)=>{ hits += `<rect x="${(pad.l+gw*i).toFixed(1)}" y="${pad.t}" width="${gw.toFixed(1)}" height="${H-pad.t-pad.b}" fill="transparent"><title>${esc(tips[i])}</title></rect>`; });
+  labels.forEach((_,i)=>{ hits += hitR(xc(i), gw, pad, H, i, tips[i]); });
   const note = (projFrom!=null && projFrom<n) ? `<div class="help">Trait plein : jusqu'à ce mois. Pointillés : mois planifiés (prévisionnel).</div>` : '';
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbes d'évolution">${g}${paths}${hits}</svg>${legendHtml(series)}${note}`;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbes d'évolution"><defs>${defs}</defs>${g}${paths}<line class="xh" y1="${pad.t}" y2="${H-pad.b}"/>${dots}${hits}</svg>${legendHtml(series)}${note}`;
+}
+function areaChart(W, labels, tips, values, uid){
+  const H = 260, pad = {l:48, r:18, t:22, b:30}, iw = W-pad.l-pad.r, n = values.length;
+  const sc = scaleFor(values), xc = i => n>1 ? pad.l+iw*i/(n-1) : pad.l+iw/2;
+  const {g, y} = axes(W,H,pad,sc,labels,xc);
+  const pts = values.map((v,i)=>[xc(i),y(v)]), base = y(Math.max(0,sc.lo)), d = smoothPath(pts), id = 'ag'+uid+(++_cu);
+  const [lx,ly] = pts[n-1], hw = n>1 ? iw/(n-1) : iw;
+  const dotsH = pts.map((p,i)=>`<circle class="pt" data-i="${i}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="#2ED3FF" style="stroke:var(--surface)" stroke-width="2.5"/>`).join('');
+  const hits = labels.map((_,i)=>hitR(xc(i), hw, pad, H, i, tips[i])).join('');
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution du patrimoine">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F8CFF" stop-opacity=".38"/><stop offset=".6" stop-color="#2ED3FF" stop-opacity=".08"/><stop offset="1" stop-color="#2ED3FF" stop-opacity="0"/></linearGradient>
+    <linearGradient id="${id}s" gradientUnits="userSpaceOnUse" x1="${pad.l}" y1="0" x2="${W-pad.r}" y2="0"><stop offset="0" stop-color="#2F8CFF"/><stop offset="1" stop-color="#2ED3FF"/></linearGradient></defs>
+    ${g}<path class="fade" d="${d} L${lx.toFixed(1)},${base} L${pts[0][0].toFixed(1)},${base} Z" fill="url(#${id})"/>
+    <path class="ln dr" pathLength="1" d="${d}" fill="none" stroke="url(#${id}s)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 4px 8px rgba(46,211,255,.45))"/>
+    <g class="fade"><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="11" fill="#2ED3FF" opacity=".18" class="pulse"/><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="5" fill="#2ED3FF" style="stroke:var(--surface)" stroke-width="2.5"/></g>
+    <line class="xh" y1="${pad.t}" y2="${H-pad.b}"/>${dotsH}${hits}</svg>`;
+}
+function ringSvg(S, R, w, items, center, label){
+  const c = S/2, C = 2*Math.PI*R, total = sum(items,i=>i.v); let acc = 0, segs = '';
+  items.forEach((it,idx)=>{
+    const len = it.v/total*C, one = items.length===1, cap = one ? 0 : w, gap = one ? 0 : 3;
+    const dash = one ? C : Math.max(0.01, len-cap-gap), off = one ? 0 : acc+cap/2+gap/2;
+    segs += `<circle class="dseg" data-tip="${esc(it.tip)}" cx="${c}" cy="${c}" r="${R}" fill="none" stroke="${it.col}" stroke-width="${w}" stroke-linecap="${one?'butt':'round'}" stroke-dasharray="${dash.toFixed(2)} ${(C).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 ${c} ${c})" style="animation-delay:${idx*70}ms"/>`;
+    acc += len;
+  });
+  return `<svg class="donut" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" role="img" aria-label="${esc(label)}"><circle cx="${c}" cy="${c}" r="${R}" fill="none" class="ringbg" stroke-width="${w}"/>${segs}${center}</svg>`;
 }
 function donutChart(W, items){
-  const data = items.filter(i=>i.value>0).sort((a,b)=>b.value-a.value);
-  const total = sum(data,i=>i.value);
+  const data = items.filter(i=>i.value>0).sort((a,b)=>b.value-a.value), total = sum(data,i=>i.value);
   if(!total) return '<div class="empty">Aucune charge fixe enregistrée pour ce mois.</div>';
-  const S = 176, c = S/2, R = 80, r = 52; let ang = -Math.PI/2, paths = '';
-  const pt = (rad,a) => [c+rad*Math.cos(a), c+rad*Math.sin(a)];
-  data.forEach((d,idx)=>{
-    const col = PALETTE[idx%PALETTE.length], frac = d.value/total;
-    if(frac>0.9999){ paths += `<circle cx="${c}" cy="${c}" r="${(R+r)/2}" fill="none" stroke="${col}" stroke-width="${R-r}"/>`; return; }
-    const a1 = ang, a2 = ang+frac*2*Math.PI, large = frac>0.5?1:0; ang = a2;
-    const [x1,y1]=pt(R,a1), [x2,y2]=pt(R,a2), [x3,y3]=pt(r,a2), [x4,y4]=pt(r,a1);
-    paths += `<path d="M${x1.toFixed(2)},${y1.toFixed(2)} A${R},${R} 0 ${large} 1 ${x2.toFixed(2)},${y2.toFixed(2)} L${x3.toFixed(2)},${y3.toFixed(2)} A${r},${r} 0 ${large} 0 ${x4.toFixed(2)},${y4.toFixed(2)} Z" fill="${col}" style="stroke:var(--surface)" stroke-width="1.5"><title>${esc(d.label)} : ${fmt(d.value)}</title></path>`;
-  });
+  const S = 188, c = S/2, ring = ringSvg(S, 74, 20, data.map((d,i)=>({v:d.value, col:PALETTE[i%PALETTE.length], tip:d.label+'\nMontant : '+fmt(d.value)+'\nPart : '+Math.round(d.value/total*100)+' %'})),
+    `<text x="${c}" y="${c-4}" text-anchor="middle" class="tk" font-size="11.5">Total</text><text x="${c}" y="${c+18}" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--ink)">${fmtC(total)}</text>`, 'Répartition des charges fixes');
   const legend = data.map((d,idx)=>`<div class="li"><span class="sw" style="background:${PALETTE[idx%PALETTE.length]}"></span><span class="nm">${esc(d.label)}</span><span class="num">${fmt(d.value)}</span><span class="pc num">${Math.round(d.value/total*100)} %</span></div>`).join('');
-  return `<div class="donut-wrap"><svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" role="img" aria-label="Répartition des charges fixes">${paths}
-    <text x="${c}" y="${c-2}" text-anchor="middle" class="tk" font-size="11">Total</text>
-    <text x="${c}" y="${c+16}" text-anchor="middle" font-size="14" font-weight="650" style="fill:var(--ink)">${fmtC(total)}</text></svg>
-    <div class="donut-legend">${legend}</div></div>`;
+  return `<div class="donut-wrap">${ring}<div class="donut-legend">${legend}</div></div>`;
 }
+function dashDonut(rows, total){
+  const S = 200, c = S/2;
+  return ringSvg(S, 80, 22, rows.map((d,i)=>({v:d.s, col:d.col||PALETTE[i%PALETTE.length], tip:d.label+'\nMontant : '+fmt(d.s)+'\nPart : '+Math.round(d.s/total*100)+' %'})),
+    `<text x="${c}" y="${c+2}" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--ink);letter-spacing:-.02em">${fmtN(total)}</text><text x="${c}" y="${c+22}" text-anchor="middle" font-size="12" style="fill:var(--ink-3)">FCFA</text>`, 'Répartition');
+}
+/* infobulle commune */
+(function(){
+  let tip; const ensure = () => tip || (tip = Object.assign(document.createElement('div'), {id:'ctip', className:'ctip'}), document.body.appendChild(tip), tip);
+  const hide = () => { if(tip) tip.style.opacity = 0; document.querySelectorAll('.chart .pt, .chart .xh').forEach(e=>e.style.opacity=0); document.querySelectorAll('.dseg.on').forEach(e=>e.classList.remove('on')); };
+  function show(e){
+    const el = e.target.closest && e.target.closest('[data-tip]'); if(!el) return hide();
+    const svg = el.ownerSVGElement, lines = el.dataset.tip.split('\n'), t = ensure();
+    t.innerHTML = `<b>${lines[0]}</b>` + lines.slice(1).map(l=>{ const k = l.indexOf(' : '); return k<0 ? `<div>${l}</div>` : `<div><span>${l.slice(0,k)}</span><em>${l.slice(k+3)}</em></div>`; }).join('');
+    t.style.opacity = 1; const r = t.getBoundingClientRect(); let x = e.clientX+14, yy = e.clientY-r.height-12; if(x+r.width>innerWidth-8) x = e.clientX-r.width-14; if(yy<8) yy = e.clientY+16;
+    t.style.transform = `translate(${Math.max(8,x)}px,${yy}px)`;
+    svg.querySelectorAll('.pt').forEach(p=>p.style.opacity = el.dataset.i!=null && p.dataset.i===el.dataset.i ? 1 : 0);
+    const xh = svg.querySelector('.xh'); if(xh){ if(el.dataset.x){ xh.setAttribute('x1',el.dataset.x); xh.setAttribute('x2',el.dataset.x); xh.style.opacity = 1; } }
+    svg.querySelectorAll('.dseg').forEach(s=>s.classList.toggle('on', s===el));
+  }
+  document.addEventListener('pointermove', e=>{ if(e.target.closest && e.target.closest('.chart')) show(e); else hide(); });
+  document.addEventListener('pointerdown', e=>{ if(e.target.closest && e.target.closest('.chart')) show(e); else hide(); });
+  document.addEventListener('pointerleave', hide); window.addEventListener('scroll', hide, {passive:true});
+})();
 
-/* ============================================================
-   PAGES
-   ============================================================ */
 function monthSelect(selected){
   return `<select id="monthSel" aria-label="Mois">${sortedMonths().map(m=>`<option value="${m.mois}" ${m.mois===selected?'selected':''}>${monthLong(m.mois)}${m.mois===todayKey()?' (en cours)':''}</option>`).join('')}</select>`;
 }
@@ -1244,40 +1417,6 @@ function deltaHtml(p, goodUp, hasPrev){
 function kcard(label, value, color, ic, dh, spark){
   return `<div class="kc"><div class="ic" style="background:${color}22;color:${color}">${dic(ic)}</div>
     <div class="kb"><div class="lab">${label}</div><div class="val num ${value<0?'neg':''}">${fmtN(value)}${unit}</div>${dh}</div>${spark}</div>`;
-}
-function areaChart(W, labels, tips, values, uid){
-  const H = 250, pad = {l:46, r:16, t:20, b:30}, iw = W-pad.l-pad.r, n = values.length;
-  const sc = scaleFor(values), xc = i => n>1 ? pad.l+iw*i/(n-1) : pad.l+iw/2;
-  const {g, y} = axes(W,H,pad,sc,labels,xc);
-  const pts = values.map((v,i)=>[xc(i),y(v)]), base = y(Math.max(0,sc.lo));
-  const line = pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-  const area = `${line} L${pts[n-1][0].toFixed(1)},${base} L${pts[0][0].toFixed(1)},${base} Z`;
-  const [lx,ly] = pts[n-1], bw = 92, bx = Math.max(pad.l, Math.min(W-pad.r-bw, lx-bw/2)), by = ly-50 < 0 ? ly+12 : ly-50;
-  const dots = pts.map((p,i)=>i<n-1?`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" style="fill:var(--surface)" stroke="#4FA3FF" stroke-width="2"/>`:'').join('');
-  const hw = n>1 ? iw/(n-1) : iw;
-  const hits = labels.map((_,i)=>`<rect x="${(xc(i)-hw/2).toFixed(1)}" y="${pad.t}" width="${hw.toFixed(1)}" height="${H-pad.t-pad.b}" fill="transparent"><title>${esc(tips[i])}</title></rect>`).join('');
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution du patrimoine">
-    <defs><linearGradient id="ag-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F8CFF" stop-opacity=".45"/><stop offset="1" stop-color="#2F8CFF" stop-opacity="0"/></linearGradient></defs>
-    ${g}<path d="${area}" fill="url(#ag-${uid})"/><path d="${line}" fill="none" stroke="#4FA3FF" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>${dots}
-    <line x1="${lx.toFixed(1)}" x2="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" y2="${base}" stroke="#4FA3FF" stroke-opacity=".35" stroke-dasharray="3 3"/>
-    <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="5" fill="#4FA3FF" style="stroke:var(--surface)" stroke-width="2"/>
-    <g><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw}" height="38" rx="8" style="fill:var(--bubble);stroke:var(--bubble-line)"/>
-      <text x="${(bx+bw/2).toFixed(1)}" y="${(by+16).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="650" style="fill:var(--ink)">${esc(fmtC(values[n-1]))}</text>
-      <text x="${(bx+bw/2).toFixed(1)}" y="${(by+31).toFixed(1)}" text-anchor="middle" font-size="10.5" style="fill:var(--ink-3)">${esc(labels[n-1])}</text></g>${hits}</svg>`;
-}
-function dashDonut(rows, total){
-  const S = 190, c = S/2, R = 90, r = 64; let ang = -Math.PI/2, paths = '';
-  const pt = (rad,a) => [c+rad*Math.cos(a), c+rad*Math.sin(a)];
-  rows.forEach((d,i)=>{
-    const col = d.col||PALETTE[i%PALETTE.length], frac = d.s/total;
-    if(frac>0.9999){ paths += `<circle cx="${c}" cy="${c}" r="${(R+r)/2}" fill="none" stroke="${col}" stroke-width="${R-r}"/>`; return; }
-    const a1 = ang, a2 = ang+frac*2*Math.PI, lg = frac>0.5?1:0; ang = a2;
-    const [x1,y1]=pt(R,a1),[x2,y2]=pt(R,a2),[x3,y3]=pt(r,a2),[x4,y4]=pt(r,a1);
-    paths += `<path d="M${x1.toFixed(2)},${y1.toFixed(2)} A${R},${R} 0 ${lg} 1 ${x2.toFixed(2)},${y2.toFixed(2)} L${x3.toFixed(2)},${y3.toFixed(2)} A${r},${r} 0 ${lg} 0 ${x4.toFixed(2)},${y4.toFixed(2)} Z" fill="${col}" style="stroke:var(--surface)" stroke-width="2"><title>${esc(d.label)} : ${fmt(d.s)}</title></path>`;
-  });
-  return `<svg class="donut" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" role="img" aria-label="Répartition des dépenses">${paths}
-    <text x="${c}" y="${c-2}" text-anchor="middle" font-size="19" font-weight="650" style="fill:var(--ink)">${fmtN(total)}</text>
-    <text x="${c}" y="${c+17}" text-anchor="middle" font-size="12" style="fill:var(--ink-3)">FCFA</text></svg>`;
 }
 function txHtml(){
   const q = (ui.q||'').trim().toLowerCase();
@@ -1365,7 +1504,7 @@ function renderSynthese(){
   const comptes = `<section class="panel dc"><div class="panel-head"><h2>Vue des comptes</h2><a class="lnk" href="#" onclick="setTab('comptes');return false">${A.length?'Gérer':'+ Ajouter un compte'} ›</a></div><div class="panel-body">
     ${A.length ? A.map(a=>`<button class="arow" onclick="setTab('comptes')" style="--c:${accKind(a).c}"><span class="bank">${esc(initials(a.bank||a.name))}</span><span class="an"><b>${esc(a.name)}</b><small>${esc(a.bank||accKind(a).l)}</small></span><span class="num">${fmtN(accBal(a))} <small>FCFA</small></span></button>`).join('')+`<div class="atot"><span>Total</span><b class="num">${fmtN(accTotal())} FCFA</b></div>`
       : '<div class="empty">Aucun compte enregistré.<br><br><button class="btn" onclick="setTab(\'comptes\')">Ajouter mes comptes</button></div>'}</div></section>`;
-  $('#main').innerHTML = `<div class="dash">${dashTop(mk)}${kc}<div class="dgrid c1">${healthPanel(mk)}</div><div class="dgrid a">${patri}${repart}</div><div class="dgrid b">${vs}${cats}${contrib}</div><div class="dgrid c2">${objectifs}${comptes}</div><div class="dgrid c1">${tx}</div></div>`;
+  $('#main').innerHTML = `<div class="dash">${dashTop(mk)}<div class="heroRow">${heroPanel(mk)}${nextDuesPanel()}</div>${kc}<div class="dgrid c1">${healthPanel(mk)}</div><div class="dgrid a">${patri}${repart}</div><div class="dgrid b">${vs}${cats}${contrib}</div><div class="dgrid c2">${objectifs}${comptes}</div><div class="dgrid c1">${tx}</div></div>`;
 }
 
 /* ---------- Comptes ---------- */
@@ -1603,8 +1742,8 @@ function editProject(id){
 function editItem(pid,iid){
   const i = state.projects.find(x=>x.id===pid).items.find(x=>x.id===iid);
   formModal({title:'Modifier la ligne', fields:[{id:'l',label:'Libellé',value:i.label},{id:'a',label:'Budget de la ligne (F)',type:'number',value:i.amount},
-    {id:'p',label:'Déjà payé (F)',type:'number',value:i.paid||0},{id:'s',label:'Avancement',type:'select',value:i.st||'',options:[{v:'',l:'Pas commencé'},{v:'enc',l:'En cours'},{v:'ok',l:'Terminé'}]}],
-    onSubmit:v=>{ i.label = v.l.trim()||i.label; i.amount = parseFloat(v.a)||0; i.paid = Math.max(0,parseFloat(v.p)||0); i.st = v.s; persist(); render(); toast('Enregistré'); }});
+    {id:'p',label:'Déjà payé (F)',type:'number',value:i.paid||0},{id:'s',label:'Avancement',type:'select',value:i.st||'',options:[{v:'',l:'Pas commencé'},{v:'enc',l:'En cours'},{v:'ok',l:'Terminé'}]},{id:'dd',label:'Date de paiement prévue (facultatif)',type:'date',value:i.due||'',help:'La phase apparaît alors dans l’échéancier.'}],
+    onSubmit:v=>{ i.label = v.l.trim()||i.label; i.amount = parseFloat(v.a)||0; i.paid = Math.max(0,parseFloat(v.p)||0); i.st = v.s; i.due = v.dd||''; persist(); render(); toast('Enregistré'); }});
 }
 function addItem(ev, pid){
   ev.preventDefault();
@@ -1670,7 +1809,7 @@ function alertsFor(mk){
 }
 function dashTop(mk){
   const al = alertsFor(mk);
-  return `<div class="dtop"><div class="dacts"><button class="btn secondary sm" onclick="openReport()">Rapport mensuel</button><button class="btn secondary sm" onclick="setTab('bilan')">Bilan annuel</button><button class="btn secondary sm" onclick="setTab('analyses')">Analyses et conseils</button><button class="btn secondary sm" onclick="openDueDays()">Échéances</button></div>
+  return `<div class="dtop"><div class="dacts"><button class="btn secondary sm" onclick="openReport()">Rapport mensuel</button><button class="btn secondary sm" onclick="setTab('echeancier')">Échéancier</button><button class="btn secondary sm" onclick="setTab('bilan')">Bilan annuel</button><button class="btn secondary sm" onclick="setTab('analyses')">Analyses et conseils</button><button class="btn secondary sm" onclick="openDueDays()">Échéances</button></div>
     ${al.length ? `<section class="alerts" role="status" aria-label="Alertes">${al.map(a=>`<div class="al ${a.lvl}"><span class="ad"></span>${esc(a.t)}</div>`).join('')}</section>` : ''}</div>`;
 }
 function openDueDays(){
@@ -1834,18 +1973,20 @@ function debtFields(d){
     {id:'c',label:'Créancier (facultatif)',value:d?d.creditor:'',placeholder:'Ex. SGBCI, un proche'},
     {id:'a',label:'Montant emprunté (F)',type:'number',value:d?d.amount:'',required:true},
     {id:'m',label:'Mensualité (F)',type:'number',value:d?(d.monthly||''):'',help:'Sert à calculer le taux d’endettement.'},
+    {id:'r',label:'Taux d’intérêt annuel (%)',type:'number',value:d?(d.rate||''):'',help:'Sert à calculer le tableau d’amortissement.'},
+    {id:'j',label:'Jour du prélèvement (1 à 31)',type:'number',value:d?(d.day||''):'',placeholder:'Ex. 5'},
     {id:'e',label:'Fin prévue (facultatif)',type:'month',value:d?d.end:''}];
 }
 function addDebt(){
   formModal({title:'Nouvelle dette', fields:debtFields(null), submit:'Ajouter', onSubmit:v=>{
     const a = parseFloat(v.a)||0; if(!v.l.trim()||!(a>0)){ toast('Indiquez un nom et un montant.', true); return false; }
-    state.debts.push({id:'d'+uid(), label:v.l.trim(), creditor:v.c.trim(), amount:a, monthly:parseFloat(v.m)||0, end:v.e||'', pays:[]}); persist(); render(); toast('Dette ajoutée'); }});
+    state.debts.push({id:'d'+uid(), label:v.l.trim(), creditor:v.c.trim(), amount:a, monthly:parseFloat(v.m)||0, rate:parseFloat(v.r)||0, day:Math.min(31,Math.max(0,Math.round(+v.j)||0)), end:v.e||'', pays:[]}); persist(); render(); toast('Dette ajoutée'); }});
 }
 function editDebt(id){
   const d = state.debts.find(x=>x.id===id); if(!d) return;
   formModal({title:'Modifier la dette', fields:debtFields(d), onSubmit:v=>{
     const a = parseFloat(v.a)||0; if(!v.l.trim()||!(a>0)){ toast('Indiquez un nom et un montant.', true); return false; }
-    Object.assign(d,{label:v.l.trim(), creditor:v.c.trim(), amount:a, monthly:parseFloat(v.m)||0, end:v.e||''}); persist(); render(); toast('Enregistré'); }});
+    Object.assign(d,{label:v.l.trim(), creditor:v.c.trim(), amount:a, monthly:parseFloat(v.m)||0, rate:parseFloat(v.r)||0, day:Math.min(31,Math.max(0,Math.round(+v.j)||0)), end:v.e||''}); persist(); render(); toast('Enregistré'); }});
 }
 function deleteDebt(id){
   const d = state.debts.find(x=>x.id===id); if(!d) return;
@@ -2027,6 +2168,153 @@ function renderAnalyses(){
 }
 function addMonths(mk, n){ let k = mk; for(let i=0;i<n;i++) k = nextMois(k); return k; }
 
+/* ---------- Échéancier : charges, dettes, chantier, prévisionnel ---------- */
+const DOWN = ['lun','mar','mer','jeu','ven','sam','dim'];
+const daysIn = mk => { const [y,m] = mk.split('-').map(Number); return new Date(y,m,0).getDate(); };
+const dKey = (mk,d) => mk+'-'+pad(d);
+function amort(d, fromK){
+  let bal = debtLeft1(d); const r = (d.rate||0)/100/12, out = []; let k = fromK || todayKey();
+  if(!(d.monthly>0) || bal<=0) return out;
+  if(sum(d.pays.filter(p=>(p.date||'').startsWith(k)), p=>p.amount) >= d.monthly*0.99) k = nextMois(k);
+  for(let i=0; i<600 && bal>0.5; i++){
+    const it = bal*r, pay = Math.min(d.monthly, bal+it), cap = pay-it;
+    if(cap<=0){ out.push({k, pay, interest:it, capital:cap, balance:bal, stuck:true}); break; }
+    bal -= cap; out.push({k, pay, interest:it, capital:cap, balance:Math.max(0,bal)}); k = nextMois(k);
+  }
+  return out;
+}
+function schedItems(mk){
+  const m = state.months.find(x=>x.mois===mk), out = [], today = todayStr(), nowK = todayKey(), n = daysIn(mk), C = state.categories;
+  const status = (it) => it.paid ? 'paid' : mk<nowK ? 'missed' : (mk===nowK && it.date && it.date<today) ? 'late' : 'due';
+  if(m) C.chargesFixes.forEach(c=>{ const v = parseFloat(m.chargesFixes[c.id])||0; if(!(v>0)) return;
+    const day = c.day>0 ? Math.min(n,c.day) : 0, key = 'c:'+c.id, on = (m.paid||{})[key];
+    out.push({kind:'charge', id:key, label:c.label, amount:v, day, date:day?dKey(mk,day):'', paid:!!on, paidOn:on||''}); });
+  state.debts.forEach(d=>{ if(!(d.monthly>0)) return;
+    const pm = sum(d.pays.filter(p=>(p.date||'').startsWith(mk)), p=>p.amount), sch = amort(d).find(x=>x.k===mk);
+    if(!pm && !sch) return;
+    const amt = sch ? sch.pay : d.monthly, day = Math.min(n, d.day>0 ? d.day : 5);
+    out.push({kind:'dette', id:'d:'+d.id, ref:d.id, label:d.label, sub:'Mensualité', amount: pm>0 ? Math.max(pm,amt) : amt, day, date:dKey(mk,day), paid: pm>=amt*0.99 && pm>0, paidOn:''}); });
+  state.projects.forEach(p=>p.items.forEach(i=>{ if(!(i.due||'').startsWith(mk)) return;
+    const done = i.st==='ok' || (i.amount>0 && (i.paid||0)>=i.amount), rest = Math.max(0, i.amount-(i.paid||0));
+    out.push({kind:'projet', id:'p:'+p.id+':'+i.id, pid:p.id, iid:i.id, label:i.label, sub:p.title, amount:done?i.amount:rest, day:+i.due.slice(8,10)||1, date:i.due, paid:done, paidOn:''}); }));
+  out.forEach(it=>{ it.st = status(it); });
+  return out.sort((a,b)=>(a.day||99)-(b.day||99) || a.label.localeCompare(b.label));
+}
+function upcoming(days){
+  const t = todayStr(), end = new Date(Date.now()+days*864e5).toISOString().slice(0,10), k0 = todayKey(), k1 = nextMois(k0);
+  return schedItems(k0).concat(schedItems(k1)).filter(i=>!i.paid && i.date && i.date<=end && i.st!=='missed').sort((a,b)=>a.date.localeCompare(b.date));
+}
+const KIND = {charge:['Charge','#4FA3FF'], dette:['Dette','#FB7185'], projet:['Chantier','#A78BFA']};
+const stPill = it => it.st==='paid' ? '<span class="sp ok">Payé</span>' : it.st==='late' ? '<span class="sp bad">En retard</span>' : it.st==='missed' ? '<span class="sp mute">Non pointé</span>' : '<span class="sp due">À venir</span>';
+function schedRow(it, mk){
+  const [kl,kc] = KIND[it.kind];
+  const dt = it.date ? `<div class="sd"><b>${+it.date.slice(8,10)}</b><span>${MS[+it.date.slice(5,7)-1]}</span></div>` : `<div class="sd none"><b>–</b><span>sans jour</span></div>`;
+  const act = it.kind==='dette' ? (it.paid ? '' : `<button class="btn sm" onclick="payDebt('${it.ref}')">Rembourser</button>`)
+    : `<button class="btn ${it.paid?'secondary ':''}sm" onclick="${it.kind==='charge'?`togglePaid('${mk}','${it.id}')`:`togglePayItem('${it.pid}','${it.iid}')`}">${it.paid?'Annuler':'Marquer payé'}</button>`;
+  return `<div class="srow ${it.st}">${dt}<div class="sb"><div class="sl"><b>${esc(it.label)}</b> <i style="background:${kc}22;color:${kc}">${kl}</i></div><div class="ss">${it.sub?esc(it.sub)+' · ':''}${stPill(it)}</div></div><div class="sa num">${fmtN(it.amount)} F</div><div class="sx">${act}</div></div>`;
+}
+function togglePaid(mk, key){
+  const m = state.months.find(x=>x.mois===mk); if(!m) return; m.paid = m.paid||{};
+  if(m.paid[key]) delete m.paid[key]; else m.paid[key] = todayStr();
+  persist(); render();
+}
+function togglePayItem(pid, iid){
+  const i = state.projects.find(x=>x.id===pid).items.find(x=>x.id===iid), done = i.st==='ok' || (i.amount>0 && (i.paid||0)>=i.amount);
+  if(done){ i.paid = 0; i.st = ''; } else { i.paid = i.amount; i.st = 'ok'; }
+  persist(); render();
+}
+function forecast(mk){
+  const prev = prevMois(mk), liq = state.accounts.length ? accTotal(prev+'-31') : Math.max(0, cumulAt(prev).both);
+  const rows = []; let bal = liq, k = mk, last = null;
+  for(let i=0; i<12; i++){
+    const m = state.months.find(x=>x.mois===k); let t = m ? totalsFor(m) : null; if(t && (t.revenus>0||t.charges>0)) last = t; else t = last; if(!t) t = {revenus:0,charges:0,epargne:0};
+    const dets = sum(state.debts, d=>{ const s = amort(d, todayKey()).find(x=>x.k===k); return s ? s.pay : 0; });
+    const chan = sum(schedItems(k).filter(x=>x.kind==='projet'), x=>x.paid?0:x.amount);
+    const net = t.revenus - t.charges - dets - chan; bal += net;
+    rows.push({k, rev:t.revenus, chg:t.charges, dets, chan, ep:t.epargne, net, bal}); k = nextMois(k);
+  }
+  return {start:liq, rows};
+}
+function amortHtml(d){
+  const s = amort(d); if(!s.length) return '<div class="empty">Cette dette est soldée ou n’a pas de mensualité.</div>';
+  const tot = sum(s,x=>x.interest), stuck = s.some(x=>x.stuck), end = s[s.length-1].k;
+  const head = `<div class="am-k"><div><span>Fin du remboursement</span><b>${stuck?'Jamais':monthLong(end)}</b></div><div><span>Mensualités restantes</span><b>${s.length}</b></div><div><span>Intérêts à venir</span><b class="num">${fmtN(tot)} F</b></div><div><span>Reste dû</span><b class="num">${fmtN(debtLeft1(d))} F</b></div></div>`;
+  const warn = stuck ? '<div class="al over" style="margin-bottom:10px"><span class="ad"></span>La mensualité ne couvre pas les intérêts : la dette ne diminue pas.</div>' : (d.end && end>d.end ? `<div class="al warn" style="margin-bottom:10px"><span class="ad"></span>Au rythme actuel, la dette se termine en ${monthLong(end)}, après la fin prévue (${monthLong(d.end)}).</div>` : '');
+  return head + warn + `<div class="tbl"><table class="bt"><thead><tr><th>Mois</th><th class="r">Mensualité</th><th class="r">Intérêts</th><th class="r">Capital</th><th class="r">Reste dû</th></tr></thead><tbody>${s.slice(0,ui.amAll?600:12).map(x=>`<tr><td>${monthLabel(x.k)}</td><td class="r num">${fmtN(x.pay)}</td><td class="r num muted">${fmtN(x.interest)}</td><td class="r num">${fmtN(x.capital)}</td><td class="r num">${fmtN(x.balance)}</td></tr>`).join('')}</tbody></table></div>${s.length>12?`<div style="margin-top:8px"><button class="btn secondary sm" onclick="ui.amAll=!ui.amAll;schedPickDebt(ui.schedDebt)">${ui.amAll?'Réduire':'Voir les '+s.length+' mensualités'}</button></div>`:''}`;
+}
+function schedPickDebt(id){ ui.schedDebt = id; const d = state.debts.find(x=>x.id===id); const el = $('#amOut'); if(el&&d) el.innerHTML = amortHtml(d); }
+function schedDay(d){ ui.schedDay = ui.schedDay===d ? 0 : d; render(); }
+function calHtml(mk, items){
+  const n = daysIn(mk), first = new Date(+mk.slice(0,4), +mk.slice(5)-1, 1).getDay(), off = (first+6)%7, today = todayStr(), by = {};
+  items.forEach(i=>{ if(i.day){ (by[i.day] = by[i.day]||[]).push(i); } });
+  let cells = DOWN.map(x=>`<div class="ch">${x}</div>`).join('');
+  for(let i=0;i<off;i++) cells += '<div class="cd off"></div>';
+  for(let d=1; d<=n; d++){
+    const L = by[d]||[], dk = dKey(mk,d), tot = sum(L,x=>x.amount), late = L.some(x=>x.st==='late'), allPaid = L.length && L.every(x=>x.paid);
+    cells += `<button class="cd ${dk===today?'today':''} ${ui.schedDay===d?'sel':''} ${L.length?'has':''} ${late?'late':''} ${allPaid?'done':''}" onclick="schedDay(${d})" aria-label="${d} : ${L.length} échéance(s)"><span class="dn">${d}</span>${L.length?`<span class="dots">${L.slice(0,4).map(x=>`<i style="background:${x.paid?'#34D399':KIND[x.kind][1]}"></i>`).join('')}</span><span class="dt num">${tot>=1000000?(tot/1e6).toFixed(1).replace('.',',')+' M':tot>=1000?Math.round(tot/1000)+' k':tot}</span>`:''}</button>`;
+  }
+  return `<div class="cal">${cells}</div>`;
+}
+function renderEcheancier(){
+  const mk = pickMonth()||todayKey(), items = schedItems(mk), sel = ui.schedDay||0;
+  const tracked = items.filter(i=>i.st!=='missed' || i.paid), tot = sum(items,i=>i.amount), paid = sum(items.filter(i=>i.paid),i=>i.amount), late = items.filter(i=>i.st==='late');
+  const noDay = items.filter(i=>i.kind==='charge' && !i.day).length;
+  const shown = sel ? items.filter(i=>i.day===sel) : items, groups = [['En retard', shown.filter(i=>i.st==='late')], ['À venir', shown.filter(i=>i.st==='due')], ['Payées', shown.filter(i=>i.paid)], ['Non pointées', shown.filter(i=>i.st==='missed')]].filter(g=>g[1].length);
+  const kp = (l,v,c,sub) => `<div class="kc"><div class="kb"><div class="lab">${l}</div><div class="val num" style="${c?'color:'+c:''}">${v}</div><div class="dl muted">${sub}</div></div></div>`;
+  const F = forecast(mk), minBal = F.rows.reduce((a,r)=>r.bal<a.bal?r:a, F.rows[0]);
+  const debts = state.debts.filter(d=>d.monthly>0 && debtLeft1(d)>0); if(debts.length && !debts.some(d=>d.id===ui.schedDebt)) ui.schedDebt = debts[0].id;
+  const labels = F.rows.map(r=>MS[+r.k.slice(5)-1].replace('.','')), tips = F.rows.map(r=>`${monthLong(r.k)}\nRevenus : ${fmt(r.rev)}\nCharges : ${fmt(r.chg)}\nDettes : ${fmt(r.dets)}\nChantier : ${fmt(r.chan)}\nSolde prévu : ${fmt(r.bal)}`);
+  const chPlan = state.projects.flatMap(p=>p.items.filter(i=>i.due && !(i.st==='ok'||(i.amount>0&&(i.paid||0)>=i.amount))).map(i=>({p,i}))).sort((a,b)=>a.i.due.localeCompare(b.i.due));
+  $('#main').innerHTML = `<div class="dash">
+    <div class="kcards">
+      ${kp('À payer ce mois', fmtN(tot)+' <small>FCFA</small>', '', items.length+' échéance'+(items.length>1?'s':''))}
+      ${kp('Déjà payé', fmtN(paid)+' <small>FCFA</small>', 'var(--pos)', tot>0?Math.round(paid/tot*100)+' % du mois':'–')}
+      ${kp('Reste à payer', fmtN(Math.max(0,tot-paid))+' <small>FCFA</small>', '', 'avant la fin de '+monthLong(mk))}
+      ${kp('En retard', late.length, late.length?'var(--neg)':'var(--pos)', late.length?fmtN(sum(late,i=>i.amount))+' F à régulariser':'Rien en retard')}
+    </div>
+    <div class="seg" role="tablist">${[['cal','Calendrier'],['prev','Prévisionnel 12 mois'],['dettes','Dettes & chantier']].map(([k,l])=>`<button role="tab" class="${(ui.schedTab||'cal')===k?'on':''}" onclick="ui.schedTab='${k}';render()">${l}</button>`).join('')}</div>
+    ${(ui.schedTab||'cal')==='cal'?`<div class="dgrid ech">
+      <section class="panel dc"><div class="panel-head"><h2>${monthLong(mk)}</h2><div class="tools"><button class="btn secondary sm" onclick="openDueDays()">Jours d’échéance</button></div></div><div class="panel-body">${calHtml(mk, items)}
+        <div class="cal-leg"><span><i style="background:#4FA3FF"></i>Charge</span><span><i style="background:#FB7185"></i>Dette</span><span><i style="background:#A78BFA"></i>Chantier</span><span><i style="background:#34D399"></i>Payé</span></div>${noDay?`<div class="help" style="margin-top:8px">${noDay} charge${noDay>1?'s':''} sans jour fixé : renseignez-le avec « Jours d’échéance ».</div>`:''}</div></section>
+      <section class="panel dc"><div class="panel-head"><h2>${sel?'Le '+sel+' '+MS[+mk.slice(5)-1]:'Échéances du mois'}</h2>${sel?'<button class="btn secondary sm" onclick="schedDay('+sel+')">Tout afficher</button>':''}</div><div class="panel-body">
+        ${groups.length ? groups.map(([t,L])=>`<div class="sg"><div class="sgt">${t} <span>${L.length}</span></div>${L.map(i=>schedRow(i,mk)).join('')}</div>`).join('') : '<div class="empty">Aucune échéance. Indiquez le jour de paiement de vos charges, ajoutez une dette ou une date de paiement sur une phase de chantier.</div>'}</div></section>
+    </div>`:''}
+    ${ui.schedTab==='prev'?`<div class="dgrid c1"><section class="panel dc"><div class="panel-head"><div><h2>Prévisionnel de trésorerie sur 12 mois</h2><div class="sub">Revenus prévus, moins charges, mensualités de dettes et paiements de chantier. ${minBal.bal<0?'<b style="color:var(--neg)">Attention : solde négatif prévu en '+monthLong(minBal.k)+'.</b>':'Point bas prévu : '+fmt(minBal.bal)+' en '+monthLong(minBal.k)+'.'}</div></div></div><div class="panel-body">
+      ${chartSlot('fc', W=>linesChart(W, labels, tips, [{name:'Solde prévisionnel',color:'#4FA3FF',values:F.rows.map(r=>Math.round(r.bal))},{name:'Reste du mois',color:'#34D399',values:F.rows.map(r=>Math.round(r.net))}]))}
+      <div class="tbl" style="margin-top:12px"><table class="bt"><thead><tr><th>Mois</th><th class="r">Revenus</th><th class="r">Charges</th><th class="r">Dettes</th><th class="r">Chantier</th><th class="r">Reste</th><th class="r">Solde</th></tr></thead><tbody>${F.rows.map(r=>`<tr><td>${monthLabel(r.k)}</td><td class="r num">${fmtN(r.rev)}</td><td class="r num">${fmtN(r.chg)}</td><td class="r num">${r.dets?fmtN(r.dets):'–'}</td><td class="r num">${r.chan?fmtN(r.chan):'–'}</td><td class="r num ${r.net<0?'neg':''}">${fmtN(r.net)}</td><td class="r num ${r.bal<0?'neg':''}"><b>${fmtN(r.bal)}</b></td></tr>`).join('')}</tbody></table></div>
+      <div class="help" style="margin-top:8px">Solde de départ : ${fmt(F.start)} (fin du mois précédent). L’épargne reste dans votre patrimoine : elle n’est pas retirée du solde.</div></div></section></div>`:''}
+    ${ui.schedTab==='dettes'?`<div class="dgrid c2">
+      <section class="panel dc"><div class="panel-head"><h2>Échéancier des dettes</h2>${debts.length>1?`<select onchange="schedPickDebt(this.value)" aria-label="Dette">${debts.map(d=>`<option value="${d.id}" ${d.id===ui.schedDebt?'selected':''}>${esc(d.label)}</option>`).join('')}</select>`:''}</div><div class="panel-body"><div id="amOut">${debts.length ? amortHtml(debts.find(d=>d.id===ui.schedDebt)) : '<div class="empty">Aucune dette en cours. Ajoutez-en une dans Comptes, avec sa mensualité et son taux, pour voir le tableau d’amortissement.</div>'}</div></div></section>
+      <section class="panel dc"><div class="panel-head"><h2>Paiements du chantier et des projets</h2></div><div class="panel-body">
+        ${chPlan.length ? chPlan.map(({p,i})=>`<div class="fact"><span><b>${esc(i.label)}</b><small class="muted" style="display:block">${esc(p.title)} · ${fullDate(i.due)}</small></span><b class="num">${fmtN(Math.max(0,i.amount-(i.paid||0)))} F</b></div>`).join('') : '<div class="empty">Aucune date de paiement. Dans Projets, ouvrez une phase et indiquez sa date de paiement pour la voir ici.</div>'}</div></section>
+    </div>`:''}</div>`;
+}
+function nextDuesPanel(){
+  const L = upcoming(30).slice(0,4), late = L.filter(i=>i.st==='late').length;
+  return `<section class="panel dc nxt"><div class="panel-head"><div><h2>Prochaines échéances</h2><div class="sub">${late?late+' en retard · ':''}30 jours</div></div><a class="lnk" href="#" onclick="setTab('echeancier');return false">Échéancier ›</a></div><div class="panel-body">
+    ${L.length ? L.map(i=>{ const [kl,kc] = KIND[i.kind]; return `<div class="nx ${i.st}"><div class="sd"><b>${+i.date.slice(8,10)}</b><span>${MS[+i.date.slice(5,7)-1]}</span></div><div class="sb"><div class="sl"><b>${esc(i.label)}</b></div><div class="ss"><i class="dotk" style="background:${kc}"></i>${kl}${i.st==='late'?' · <span class="sp bad">En retard</span>':''}</div></div><div class="sa num">${fmtN(i.amount)} F</div></div>`; }).join('') : '<div class="empty" style="padding:18px 0">Rien à payer dans les 30 prochains jours, ou aucun jour d’échéance renseigné.</div>'}</div></section>`;
+}
+function heroPanel(mk){
+  const d = anaData(mk), hasAcc = state.accounts.length>0;
+  const ser = hasAcc ? accSeries('12', mk).map(s=>s.total) : epargneSeries().filter(s=>s.mois<=mk).slice(-12).map(s=>s.cumul.both);
+  const lo = Math.min(...ser,0), hi = Math.max(...ser,1), W = 300, H = 90, n = Math.max(1,ser.length-1);
+  const pts = ser.map((v,i)=>[i/n*W, H-6-(v-lo)/(hi-lo||1)*(H-18)]), line = pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const gain = ser.length>1 && ser[0]>0 ? (ser[ser.length-1]-ser[0])/ser[0]*100 : null;
+  const mini = (l,v,c) => `<div><span><i style="background:${c}"></i>${l}</span><b class="num">${fmtN(v)} F</b></div>`;
+  return `<section class="hero"><div class="hero-grid"></div><div class="hero-l"><div class="hero-k">Patrimoine net</div><div class="hero-v num" data-count="${Math.round(d.net)}">${fmtN(d.net)}<small>FCFA</small></div>
+    <div class="hero-d">${gain==null?'Évolution sur 12 mois disponible bientôt':(gain>=0?'▲ +':'▼ ')+Math.abs(gain).toFixed(1).replace('.',',')+' % sur 12 mois'}</div>
+    <div class="hero-mini">${mini('Liquidités',d.cash,'#2ED3FF')}${mini('Épargne',d.savings,'#34D399')}${mini('Investi',d.invest,'#A78BFA')}${mini('Dettes',d.debt,'#FB7185')}</div></div>
+    <svg class="hero-r" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ED3FF" stop-opacity=".45"/><stop offset="1" stop-color="#2ED3FF" stop-opacity="0"/></linearGradient></defs>
+      ${ser.length>1 && Math.max(...ser)>Math.min(...ser)?`<path d="${line} L${W},${H} L0,${H} Z" fill="url(#hg)"/><path d="${line}" fill="none" stroke="#7FE3FF" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`:''}</svg></section>`;
+}
+
+function animateCounts(){
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.hero-v[data-count], .kc .val').forEach(el=>{
+    const tgt = el.dataset.count!=null ? +el.dataset.count : null, txt = el.firstChild && el.firstChild.nodeType===3 ? el.firstChild : null;
+    if(!txt) return; const to = tgt!=null ? tgt : parseInt(txt.textContent.replace(/[^\d-]/g,''),10); if(!isFinite(to) || Math.abs(to)<1000) return;
+    const t0 = performance.now(), D = 650; const step = t=>{ const p = Math.min(1,(t-t0)/D), e = 1-Math.pow(1-p,3); txt.textContent = fmtN(Math.round(to*e)); if(p<1) requestAnimationFrame(step); else txt.textContent = fmtN(to); }; requestAnimationFrame(step); });
+}
 /* ---------- Page : orchestration ---------- */
 function renderBanner(){
   const el = $('#syncBanner'); if(!el) return;
@@ -2038,14 +2326,15 @@ function render(){
   $('#pageTitle').textContent = home ? 'Bonjour'+(currentUser?' '+currentUser:'')+' 👋' : TITLES[ui.tab];
   $('#pageSub').textContent = home ? "Voici un aperçu des finances du foyer aujourd'hui." : '';
   $('#searchBox').style.display = home ? '' : 'none';
-  $('#topMonth').innerHTML = home && pickMonth() ? `<select id="monthSel" aria-label="Mois">${sortedMonths().map(x=>`<option value="${x.mois}" ${x.mois===pickMonth()?'selected':''}>${monthLabel(x.mois)}</option>`).join('')}</select>` : ''; bindMonthSel();
+  $('#topMonth').innerHTML = (home||ui.tab==='echeancier') && pickMonth() ? `<select id="monthSel" aria-label="Mois">${sortedMonths().map(x=>`<option value="${x.mois}" ${x.mois===pickMonth()?'selected':''}>${monthLabel(x.mois)}</option>`).join('')}</select>` : ''; bindMonthSel();
   if(home) $('#q').value = ui.q||'';
   document.querySelectorAll('[data-tab]').forEach(b=>{ const on=b.dataset.tab===ui.tab; b.classList.toggle('active',on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-  $('#yearSel').style.display = (home||ui.tab==='projets'||ui.tab==='depenses'||ui.tab==='comptes'||ui.tab==='analyses') ? 'none' : '';
+  $('#yearSel').style.display = (home||ui.tab==='projets'||ui.tab==='depenses'||ui.tab==='comptes'||ui.tab==='analyses'||ui.tab==='echeancier') ? 'none' : '';
   const ys = years(); if(ui.year!=='all' && !ys.includes(ui.year)) ui.year = ys.includes(String(new Date().getFullYear())) ? String(new Date().getFullYear()) : (ys[ys.length-1]||'all');
   $('#yearSel').innerHTML = `<option value="all">Toutes les années</option>` + ys.map(y=>`<option value="${y}" ${ui.year===y?'selected':''}>${y}</option>`).join('');
   $('#yearSel').value = ui.year;
-  ({synthese:renderSynthese, depenses:renderDepenses, charges:renderCharges, epargne:renderEpargne, comptes:renderComptes, projets:renderProjets, bilan:renderBilan, analyses:renderAnalyses})[ui.tab]();
+  ({synthese:renderSynthese, depenses:renderDepenses, charges:renderCharges, epargne:renderEpargne, comptes:renderComptes, projets:renderProjets, bilan:renderBilan, analyses:renderAnalyses, echeancier:renderEcheancier})[ui.tab]();
+  animateCounts();
   const banner = `<div class="banner" id="syncBanner" role="status"><span><b>Données non partagées.</b> Elles sont enregistrées uniquement sur cet appareil. Connectez-vous pour que Nassim et Roxane voient les mêmes informations.</span><button class="btn secondary sm" onclick="openLogin()">Se connecter</button></div>`;
   $('#main').insertAdjacentHTML('afterbegin', banner);
   renderBanner(); mountCharts(); renderChrome();
@@ -2302,18 +2591,7 @@ function deleteProject(id){
   const p = state.projects.find(x=>x.id===id);
   confirmModal({title:'Supprimer ce projet ?', message:`« ${p.title} » et ses ${p.items.length} lignes de budget seront supprimés.`, confirm:'Supprimer', onConfirm:()=>{ state.projects = state.projects.filter(x=>x.id!==id); persist(); render(); toast('Projet supprimé'); }});
 }
-function addItem(ev, pid){
-  ev.preventDefault();
-  const l = $('#nl-'+pid).value.trim(), a = parseFloat($('#na-'+pid).value)||0;
-  if(!l){ toast('Indiquez un libellé.', true); return false; }
-  state.projects.find(x=>x.id===pid).items.push({id:'i'+uid(), label:l, amount:a, checked:false}); persist(); render(); return false;
-}
 function toggleItem(pid,iid){ const i = state.projects.find(x=>x.id===pid).items.find(x=>x.id===iid); i.checked = !i.checked; persist(); render(); }
-function editItem(pid,iid){
-  const i = state.projects.find(x=>x.id===pid).items.find(x=>x.id===iid);
-  formModal({title:'Modifier la ligne', fields:[{id:'l',label:'Libellé',value:i.label},{id:'a',label:'Montant (F)',type:'number',value:i.amount}],
-    onSubmit:v=>{ i.label = v.l.trim()||i.label; i.amount = parseFloat(v.a)||0; persist(); render(); toast('Enregistré'); }});
-}
 function deleteItem(pid,iid){ const p = state.projects.find(x=>x.id===pid); p.items = p.items.filter(x=>x.id!==iid); persist(); render(); }
 
 /* ============================================================
@@ -2430,7 +2708,7 @@ function boot(){
   const navHtml = '<div class="nsec">Gestion financière</div>' + TABS.map(([k,l])=>`<button data-tab="${k}" onclick="setTab('${k}')">${icon(k)}<span>${NL[k]||l}</span></button>`).join('')
     + `<div class="nsec">Paramètres</div><button onclick="openCategoryManager()">${dic('tag')}<span>Catégories</span></button><button onclick="openAffect()">${dic('card')}<span>Affectation aux comptes</span></button><button onclick="openSettings()">${dic('cog')}<span>Paramètres</span></button>`;
   $('#nav').innerHTML = navHtml;
-  const tbs = TABS.filter(t=>t[0]!=='bilan' && t[0]!=='analyses').map(([k,l])=>`<button data-tab="${k}" onclick="setTab('${k}')">${icon(k)}<span>${l}</span></button>`);
+  const tbs = TABS.filter(t=>!['bilan','analyses','echeancier'].includes(t[0])).map(([k,l])=>`<button data-tab="${k}" onclick="setTab('${k}')">${icon(k)}<span>${l}</span></button>`);
   tbs.splice(2,0,'<button class="plus" onclick="openQuickAdd()" aria-label="Nouvelle opération"><span class="fab">+</span></button>');
   $('#tabbar').innerHTML = tbs.join('');
   document.querySelectorAll('img.logo-img').forEach(i=>{ i.src = LOGO; });
