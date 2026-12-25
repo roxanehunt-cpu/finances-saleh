@@ -682,6 +682,150 @@ body{background:radial-gradient(1200px 500px at 85% -10%, rgba(46,211,255,.07), 
 .legend{gap:6px 20px; margin-top:12px} .legend i{width:9px; height:9px; border-radius:50%; margin-right:7px}
 .donut-wrap{gap:32px} .donut-legend .sw{border-radius:50%} .donut-legend .li{padding:8px 0}
 .panel-body .chart{padding-top:4px}
+/* ===== Habillage « banque privée » ===== */
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --surface-2:#F1F3F6; --hover:#EEF1F5; --field:#F7F8FA;
+  --line:#E6E9EE; --line-strong:#D3D9E1; --ink:#0B1B33; --ink-2:#475569; --ink-3:#7A8699;
+  --accent:#0A2D5B; --accent-hi:#1D4F91; --accent-ink:#0A2D5B; --accent-soft:rgba(10,45,91,.07);
+  --pos:#18805A; --pos-soft:rgba(24,128,90,.10); --neg:#C0392B; --neg-soft:rgba(192,57,43,.09);
+  --c1:#1D4F91; --c2:#B8935A; --c3:#9AA7B8; --gold:#B8935A; --navy:#0A2D5B;
+  --bar-bg:#E8ECF1; --kc2:#FFFFFF; --topbar:rgba(245,246,248,.9); --tabbar:rgba(255,255,255,.97);
+  --card-shadow:0 1px 0 rgba(10,27,51,.02); --glow:none; --radius:16px;
+}
+:root[data-theme="dark"]{
+  --bg:#070F1C; --surface:#0E1B2E; --surface-2:#13233A; --hover:#152840; --field:#0B1626;
+  --line:#1B2D45; --line-strong:#27405E; --ink:#EEF2F8; --ink-2:#B6C3D4; --ink-3:#8394AA;
+  --accent:#2F6FBF; --accent-hi:#4B86D1; --accent-ink:#9CC0F0; --accent-soft:rgba(111,163,232,.14);
+  --pos:#3CC48F; --neg:#F0786B; --c1:#6FA3E8; --c2:#D4AF7C; --c3:#7C8DA6; --gold:#D4AF7C; --navy:#2F6FBF;
+  --bar-bg:#18293F; --kc2:#0E1B2E; --topbar:rgba(7,15,28,.9); --tabbar:rgba(8,18,32,.97);
+}
+body{background:var(--bg)}
+.panel,.kc{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:none}
+.panel:hover,.kc:hover{box-shadow:none; border-color:var(--line-strong)}
+.panel-head h2{font-size:15px; font-weight:600; letter-spacing:-.005em}
+.panel-head .sub,.sub{color:var(--ink-3)}
+.lnk{background:none !important; color:var(--accent-ink); font-weight:600; padding:0 !important}
+/* boutons : pleins, sobres */
+.btn:not(.secondary):not(.danger){background:var(--navy); border:1px solid var(--navy); color:#fff; box-shadow:none; filter:none; transform:none}
+.btn:not(.secondary):not(.danger):hover{background:var(--accent-hi); border-color:var(--accent-hi); filter:none; transform:none; box-shadow:none}
+.btn.secondary{background:var(--surface); border:1px solid var(--line-strong); color:var(--ink); border-radius:10px}
+.btn.secondary:hover{background:var(--hover); border-color:var(--line-strong)}
+.newbtn{background:var(--gold) !important; color:#1A1204 !important; box-shadow:none !important; border:0 !important; border-radius:12px !important; font-weight:600}
+/* menu latéral */
+.side{background:#0A1F3D !important; border-right:0 !important}
+.side::before{display:none}
+.nav button{border-radius:10px; color:#B9C6D8}
+.nav button:hover{background:rgba(255,255,255,.06); color:#fff; transform:none}
+.nav button.active{background:rgba(255,255,255,.09) !important; color:#fff !important; box-shadow:inset 3px 0 0 var(--gold) !important}
+.nsec{color:#7F92AD}
+/* en-tête */
+.topbar{background:var(--topbar); border-bottom:1px solid var(--line)}
+.topbar h1{font-weight:650; letter-spacing:-.01em}
+#main > *{animation:rise .35s ease both}
+/* carte patrimoine */
+.heroRow{display:block}
+.hero{display:block; position:relative; overflow:hidden; border-radius:20px; padding:26px 28px 22px; min-height:0; color:#fff; border:0;
+  background:linear-gradient(155deg,#0A2D5B 0%,#0C3568 60%,#103F7A 100%); box-shadow:0 18px 36px -22px rgba(10,45,91,.7)}
+.hero::before{content:""; position:absolute; left:28px; right:28px; top:0; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:.9}
+.hero::after{right:-30px; top:-20px; width:230px; height:230px; opacity:.07}
+.hero-k{color:#A9BAD3; letter-spacing:.14em; font-size:11.5px; font-weight:600}
+.hero-v{font-weight:600; font-size:clamp(30px,8.6vw,46px); letter-spacing:-.025em; margin:8px 0 4px; line-height:1.05; white-space:nowrap}
+.hero-v small{font-size:13px; font-weight:600; color:#A9BAD3; margin-left:8px; letter-spacing:.06em}
+.hero-d{color:#D9C39B; font-size:13px; font-weight:500}
+.hero-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14)}
+.hero-stats div+div{border-left:1px solid rgba(255,255,255,.12); padding-left:14px}
+.hero-stats span{display:block; font-size:11.5px; color:#A9BAD3}
+.hero-stats b{display:block; margin-top:3px; font-size:clamp(12px,3.7vw,16px); font-weight:600; white-space:nowrap}
+/* actions rapides */
+.qa{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin:2px 0}
+.qa-b{display:flex; flex-direction:column; align-items:center; gap:8px; background:none; border:0; cursor:pointer; font-size:12px; font-weight:500; color:var(--ink-2); padding:4px 0}
+.qa-b span{width:52px; height:52px; border-radius:50%; background:var(--surface); border:1px solid var(--line); display:grid; place-items:center; color:var(--navy); transition:transform .15s, border-color .15s}
+:root[data-theme="dark"] .qa-b span{color:var(--c1)}
+.qa-b:hover span{border-color:var(--gold); transform:translateY(-2px)}
+.qa-b svg{width:21px; height:21px}
+/* résumé du mois */
+.mo-r{display:grid; grid-template-columns:10px minmax(0,1fr) auto; column-gap:12px; align-items:center; padding:11px 0; border-top:1px solid var(--line)}
+.mo-r:first-child{border-top:0}
+.mo-d{width:8px; height:8px; border-radius:50%} .mo-l{font-size:14px; color:var(--ink-2)}
+.mo-v{font-size:16px; font-weight:600; white-space:nowrap; border:0; padding:0; display:block; text-align:right} .mo-v small{font-size:11px; color:var(--ink-3); font-weight:500}
+.mo-dl{grid-column:2 / -1; margin-top:1px} .mo-dl .dl{font-size:11.5px}
+/* échéances */
+.nx,.srow{border-color:var(--line)}
+.sd{border-radius:12px; background:var(--surface-2)}
+.sl i{border-radius:6px}
+.nx .sa,.srow .sa{white-space:nowrap}
+.nx .sb,.srow .sb{min-width:0}
+.sp{border-radius:6px}
+/* bouton « plus » */
+.morebtn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:6px 0 2px; padding:13px; border:1px dashed var(--line-strong); background:none; border-radius:14px; color:var(--ink-2); font-weight:600; cursor:pointer}
+.morebtn:hover{border-color:var(--gold); color:var(--ink)}
+.moregrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:6px}
+.moregrid button{display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; padding:14px 6px; background:var(--surface-2); border:1px solid var(--line); border-radius:14px; color:var(--ink); font-size:12px; font-weight:500; cursor:pointer}
+.moregrid button:hover{border-color:var(--gold)} .moregrid svg{width:22px; height:22px; color:var(--navy)}
+:root[data-theme="dark"] .moregrid svg{color:var(--c1)}
+/* graphiques sobres */
+.gl{stroke:var(--line); stroke-dasharray:none; opacity:1} .gl0{stroke:var(--line-strong)}
+.pulse{display:none} .ln{filter:none !important}
+.legend i{border-radius:3px; width:10px; height:3px; margin-right:7px; vertical-align:3px}
+.ringbg{stroke:var(--surface-2)}
+/* mobile */
+.tabbar button.active{color:var(--navy)} :root[data-theme="dark"] .tabbar button.active{color:var(--c1)}
+.tabbar .plus span.fab{background:var(--navy); box-shadow:0 8px 18px -8px rgba(10,45,91,.6)}
+@media (max-width:899px){
+  .topbar{padding:10px 14px; gap:8px} .topbar h1{font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  #pageSub,.top-sub{display:none} #searchBox{display:none !important}
+  .tt{min-width:0; flex:1} .topbar select{max-width:112px; font-size:13px}
+  #logoutBtn{display:none} .topbar .chip{display:none}
+  .page{padding:14px 14px 104px} .dash{gap:14px}
+  .hero{padding:22px 20px 18px; border-radius:18px} .hero-stats div+div{padding-left:10px}
+  .kcards{grid-template-columns:1fr 1fr; gap:10px} .kc{padding:14px; min-width:0}
+  .kc .val{font-size:clamp(17px,5.4vw,22px); white-space:nowrap} .kc .val small{display:block; font-size:10.5px; margin:1px 0 0}
+  .kc .lab{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .panel{min-width:0} .panel-body{padding-left:16px; padding-right:16px}
+  .arow .num,.pc-t .num{white-space:nowrap} .arow .an{min-width:0}
+}
+@media (max-width:420px){ .qa-b span{width:48px; height:48px} .qa-b{font-size:11px} }
+.segm{background:var(--surface-2); border-color:var(--line)} .segm button.on,.seg button.on{background:var(--navy) !important; color:#fff !important}
+:root[data-theme="dark"] .segm button.on{background:var(--accent) !important}
+.hero::after{opacity:.05}
+@media (max-width:899px){ .kpis{grid-template-columns:1fr !important} .kpi{border-left:0 !important; border-top:1px solid var(--line); min-width:0} .kpi:first-child{border-top:0} .kpi .value{font-size:20px; white-space:nowrap} }
+.av.r{background:var(--navy) !important; color:#fff !important} .av.n{background:var(--gold) !important; color:#1A1204 !important}
+.bar i.r{background:var(--navy) !important} .bar i.n{background:var(--gold) !important}
+.bar i{background:var(--navy)} :root[data-theme="dark"] .bar i{background:var(--c1)}
+/* ===== Direction artistique validée (maquette) ===== */
+:root{
+  --bg:#F3F6FB; --surface-2:#EEF4FB; --hover:#EAF1FA; --field:#F7F9FC; --line:#E2E9F2; --line-strong:#CAD7E7;
+  --ink:#101D35; --ink-2:#52627A; --ink-3:#7A879A;
+  --accent:#1768D2; --accent-hi:#2F8CFF; --accent-ink:#1458B5; --accent-soft:rgba(23,104,210,.10);
+  --pos:#0B9368; --pos-soft:rgba(11,147,104,.11); --neg:#D84955; --neg-soft:rgba(216,73,85,.10);
+  --c1:#1768D2; --c2:#39B8FF; --c3:#A9BAD0; --gold:#39B8FF; --navy:#1768D2; --radius:17px; --bar-bg:#E4EBF5; --topbar:rgba(255,255,255,.94);
+}
+:root[data-theme="dark"]{ --accent:#2F8CFF; --accent-hi:#4B9DFF; --accent-ink:#8DC2FF; --c1:#6FB0FF; --c2:#4CC3FF; --c3:#7C8DA6; --gold:#4CC3FF; --navy:#2F8CFF; }
+.panel,.kc{border-radius:17px; border-color:#E3EAF3; box-shadow:0 5px 18px rgba(19,48,86,.045)}
+:root[data-theme="dark"] .panel,:root[data-theme="dark"] .kc{border-color:var(--line); box-shadow:none}
+.panel:hover,.kc:hover{box-shadow:0 5px 18px rgba(19,48,86,.045); border-color:#E3EAF3}
+:root[data-theme="dark"] .panel:hover{border-color:var(--line-strong)}
+.panel-head h2{font-size:16px; font-weight:700; color:#142440; letter-spacing:-.02em} :root[data-theme="dark"] .panel-head h2{color:var(--ink)}
+.btn:not(.secondary):not(.danger){background:var(--accent); border-color:var(--accent)}
+.btn:not(.secondary):not(.danger):hover{background:#1459BD; border-color:#1459BD}
+.btn.secondary{background:#F4F7FB; border-color:#E0E7F0; color:#34445D}
+:root[data-theme="dark"] .btn.secondary{background:var(--surface-2); border-color:var(--line-strong); color:var(--ink)}
+.newbtn{background:linear-gradient(135deg,#267DE8,#1459BD) !important; color:#fff !important; box-shadow:0 8px 20px rgba(22,104,210,.25) !important; font-weight:650}
+.side{background:linear-gradient(180deg,#071B3A 0%,#092653 100%) !important; box-shadow:8px 0 30px rgba(10,31,65,.08)}
+.nav button{color:#C2D0E4}
+.nav button:hover{background:rgba(255,255,255,.08)}
+.nav button.active{background:linear-gradient(100deg,rgba(46,137,255,.30),rgba(46,137,255,.13)) !important; box-shadow:inset 3px 0 #39B8FF !important}
+.hero{background:linear-gradient(125deg,#082653 0%,#0C3C79 58%,#0A579B 100%); box-shadow:0 12px 28px rgba(7,45,96,.18)}
+.hero::before{background:linear-gradient(90deg,transparent,#39B8FF,transparent); opacity:.8}
+.hero-d{color:#7FD6FF} .hero-k,.hero-stats span,.hero-v small{color:#C9D9EF}
+.qa-b span{color:#1768D2} :root[data-theme="dark"] .qa-b span{color:var(--c1)} .qa-b:hover span{border-color:#39B8FF}
+.morebtn:hover{border-color:var(--accent)} .moregrid button:hover{border-color:var(--accent)} .moregrid svg{color:#1768D2}
+.tabbar button.active{color:var(--accent)} .tabbar .plus span.fab{background:linear-gradient(135deg,#267DE8,#1459BD)}
+.av.r{background:#1768D2 !important} .av.n{background:#39B8FF !important; color:#06233F !important}
+.bar i.r{background:#1768D2 !important} .bar i.n{background:#39B8FF !important}
+.bar i{background:var(--accent)}
+.segm button.on,.seg button.on{background:var(--accent) !important}
+@media (min-width:900px){ .topbar h1{font-size:23px; font-weight:750; letter-spacing:-.035em} .topbar{padding:17px 34px} .page{padding:27px 34px 64px} }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700&display=swap">
 </head>
@@ -744,8 +888,8 @@ function getTheme(){ try{ return localStorage.getItem(THEME_KEY) || 'light'; }ca
 function applyTheme(th){
   document.documentElement.setAttribute('data-theme', th);
   const mt = document.querySelector('meta[name=theme-color]'); if(mt) mt.content = th==='dark' ? '#0B1824' : '#FFFFFF';
-  if(th==='dark'){ PALETTE = ['#96CAD3','#437B98','#34D399','#FBBF24','#A78BFA','#FB7185','#8EA3B0','#F472B6']; C_NASSIM='#5FA8D3'; C_ROXANE='#34D399'; C_REV='#96CAD3'; C_CHG='#4F6F86'; C_COM='#E8F2F1'; }
-  else { PALETTE = ['#437B98','#2F8CFF','#10B981','#F59E0B','#8B5CF6','#F43F5E','#64748B','#EC4899']; C_NASSIM='#2F7FB5'; C_ROXANE='#10B981'; C_REV='#437B98'; C_CHG='#94A9B8'; C_COM='#0B1824'; }
+  if(th==='dark'){ PALETTE = ['#6FB0FF','#4CC3FF','#7C8DA6','#3CC48F','#A9BCD3','#2F8CFF','#4C6A8F','#BFD9F5']; C_NASSIM='#5FA8D3'; C_ROXANE='#34D399'; C_REV='#96CAD3'; C_CHG='#4F6F86'; C_COM='#E8F2F1'; }
+  else { PALETTE = ['#1768D2','#39B8FF','#7FA6D9','#0B9368','#A9BAD0','#0A2D5B','#4C6A8F','#BFD9F5']; C_NASSIM='#2F7FB5'; C_ROXANE='#10B981'; C_REV='#437B98'; C_CHG='#94A9B8'; C_COM='#0B1824'; }
 }
 function toggleTheme(){ const n = getTheme()==='dark' ? 'light' : 'dark'; try{ localStorage.setItem(THEME_KEY, n); }catch(e){} applyTheme(n); render(); }
 applyTheme(getTheme());
@@ -1266,7 +1410,7 @@ function linesChart(W, labels, tips, series, projFrom){
     const pts = s.values.map((v,i)=>[xc(i),y(v)]), k = projFrom==null ? n : Math.min(n,projFrom);
     defs += `<linearGradient id="la${u}-${si}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.color}" stop-opacity="${si===0?.28:.12}"/><stop offset="1" stop-color="${s.color}" stop-opacity="0"/></linearGradient>`;
     if(k>1){ const d = smoothPath(pts.slice(0,k)); if(si===0) paths += `<path class="fade" d="${d} L${pts[k-1][0].toFixed(1)},${base} L${pts[0][0].toFixed(1)},${base} Z" fill="url(#la${u}-${si})"/>`;
-      paths += `<path class="ln dr" pathLength="1" d="${d}" fill="none" stroke="${s.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 3px 6px ${s.color}66)"/>`; }
+      paths += `<path class="ln dr" pathLength="1" d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`; }
     if(k<n) paths += `<path class="fade" d="${smoothPath(pts.slice(Math.max(0,k-1)))}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round" opacity=".9"/>`;
     const li = Math.min(k,n)-1; if(li>=0) paths += `<circle class="fade" cx="${pts[li][0].toFixed(1)}" cy="${pts[li][1].toFixed(1)}" r="4.5" fill="${s.color}" style="stroke:var(--surface)" stroke-width="2.5"/>`;
     pts.forEach((p,i)=>{ dots += `<circle class="pt" data-i="${i}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="${s.color}" style="stroke:var(--surface)" stroke-width="2.5"/>`; });
@@ -1281,14 +1425,14 @@ function areaChart(W, labels, tips, values, uid){
   const {g, y} = axes(W,H,pad,sc,labels,xc);
   const pts = values.map((v,i)=>[xc(i),y(v)]), base = y(Math.max(0,sc.lo)), d = smoothPath(pts), id = 'ag'+uid+(++_cu);
   const [lx,ly] = pts[n-1], hw = n>1 ? iw/(n-1) : iw;
-  const dotsH = pts.map((p,i)=>`<circle class="pt" data-i="${i}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="#2ED3FF" style="stroke:var(--surface)" stroke-width="2.5"/>`).join('');
+  const dotsH = pts.map((p,i)=>`<circle class="pt" data-i="${i}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="var(--c1)" style="stroke:var(--surface)" stroke-width="2.5"/>`).join('');
   const hits = labels.map((_,i)=>hitR(xc(i), hw, pad, H, i, tips[i])).join('');
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution du patrimoine">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F8CFF" stop-opacity=".38"/><stop offset=".6" stop-color="#2ED3FF" stop-opacity=".08"/><stop offset="1" stop-color="#2ED3FF" stop-opacity="0"/></linearGradient>
-    <linearGradient id="${id}s" gradientUnits="userSpaceOnUse" x1="${pad.l}" y1="0" x2="${W-pad.r}" y2="0"><stop offset="0" stop-color="#2F8CFF"/><stop offset="1" stop-color="#2ED3FF"/></linearGradient></defs>
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c1)" stop-opacity=".16"/><stop offset="1" stop-color="var(--c1)" stop-opacity="0"/></linearGradient>
+    <linearGradient id="${id}s" gradientUnits="userSpaceOnUse" x1="${pad.l}" y1="0" x2="${W-pad.r}" y2="0"><stop offset="0" stop-color="var(--c1)"/><stop offset="1" stop-color="var(--c1)"/></linearGradient></defs>
     ${g}<path class="fade" d="${d} L${lx.toFixed(1)},${base} L${pts[0][0].toFixed(1)},${base} Z" fill="url(#${id})"/>
-    <path class="ln dr" pathLength="1" d="${d}" fill="none" stroke="url(#${id}s)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 4px 8px rgba(46,211,255,.45))"/>
-    <g class="fade"><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="11" fill="#2ED3FF" opacity=".18" class="pulse"/><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="5" fill="#2ED3FF" style="stroke:var(--surface)" stroke-width="2.5"/></g>
+    <path class="ln dr" pathLength="1" d="${d}" fill="none" stroke="url(#${id}s)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="fade"><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="4.5" fill="var(--c1)" style="stroke:var(--surface)" stroke-width="2.5"/></g>
     <line class="xh" y1="${pad.t}" y2="${H-pad.b}"/>${dotsH}${hits}</svg>`;
 }
 function ringSvg(S, R, w, items, center, label){
@@ -1484,8 +1628,8 @@ function renderSynthese(){
 
   /* Objectifs */
   const g = state.goal, toDate = cumulAt(mk), goals = [];
-  if(g.target>0) goals.push({ic:'target', label:g.label||"Objectif d'épargne", v:toDate.both, t:g.target, col:'#4FA3FF'});
-  const PC = ['#A78BFA','#34D399','#FBBF24','#FB7185'], PF = projFunding(mk);
+  if(g.target>0) goals.push({ic:'target', label:g.label||"Objectif d'épargne", v:toDate.both, t:g.target, col:'#1768D2'});
+  const PC = ['#1768D2','#39B8FF','#7FA6D9','#0B9368'], PF = projFunding(mk);
   projOrder().slice(0,4).forEach((p,i)=>{ const f = PF[p.id]; goals.push({ic:'flag', label:p.title, v:f.funded, t:f.target, col:PC[i%4], img:p.img, rank:i+1, eta:f.eta}); });
   const objectifs = `<section class="panel dc"><div class="panel-head"><h2>Objectifs et projets</h2><a class="lnk" href="#" onclick="setTab('projets');return false">Voir tout ›</a></div><div class="panel-body">
     ${goals.length ? goals.map(o=>{ const p = o.t>0 ? Math.max(0,Math.min(100,Math.round(o.v/o.t*100))) : 0;
@@ -1496,7 +1640,7 @@ function renderSynthese(){
   /* Dépenses vs épargne sur l'année du mois affiché */
   const yr = m.mois.slice(0,4), yms = all.filter(x=>x.mois.startsWith(yr)), yT = yms.map(totalsFor);
   const vs = `<section class="panel dc"><div class="panel-head"><h2>Revenus vs Dépenses vs Épargne</h2><span class="sub">${yr}</span></div><div class="panel-body">
-    ${chartSlot('vs', W=>barsChart(W, yms.map(x=>MS[+x.mois.slice(5)-1].replace('.','')), yms.map((x,i)=>`${monthLong(x.mois)}\nRevenus : ${fmt(yT[i].revenus)}\nDépenses : ${fmt(yT[i].charges)}\nÉpargne : ${fmt(yT[i].epargne)}`), [{name:'Revenus',color:'#2F8CFF',values:yT.map(t=>t.revenus)},{name:'Dépenses',color:'#F472B6',values:yT.map(t=>t.charges)},{name:'Épargne',color:'#34D399',values:yT.map(t=>t.epargne)}]))}</div></section>`;
+    ${chartSlot('vs', W=>barsChart(W, yms.map(x=>MS[+x.mois.slice(5)-1].replace('.','')), yms.map((x,i)=>`${monthLong(x.mois)}\nRevenus : ${fmt(yT[i].revenus)}\nDépenses : ${fmt(yT[i].charges)}\nÉpargne : ${fmt(yT[i].epargne)}`), [{name:'Revenus',color:'var(--c1)',values:yT.map(t=>t.revenus)},{name:'Dépenses',color:'var(--c3)',values:yT.map(t=>t.charges)},{name:'Épargne',color:'var(--c2)',values:yT.map(t=>t.epargne)}]))}</div></section>`;
 
   const tx = `<section class="panel dc"><div class="panel-head"><h2>Dernières transactions</h2><a class="lnk" href="#" onclick="setTab('depenses');return false">Voir tout ›</a></div>
     <div class="panel-body tight"><div class="txhead"><span>Date</span><span>Description</span><span>Catégorie</span><span>Montant</span></div><div id="txbody">${txHtml()}</div></div></section>`;
@@ -1504,11 +1648,13 @@ function renderSynthese(){
   const comptes = `<section class="panel dc"><div class="panel-head"><h2>Vue des comptes</h2><a class="lnk" href="#" onclick="setTab('comptes');return false">${A.length?'Gérer':'+ Ajouter un compte'} ›</a></div><div class="panel-body">
     ${A.length ? A.map(a=>`<button class="arow" onclick="setTab('comptes')" style="--c:${accKind(a).c}"><span class="bank">${esc(initials(a.bank||a.name))}</span><span class="an"><b>${esc(a.name)}</b><small>${esc(a.bank||accKind(a).l)}</small></span><span class="num">${fmtN(accBal(a))} <small>FCFA</small></span></button>`).join('')+`<div class="atot"><span>Total</span><b class="num">${fmtN(accTotal())} FCFA</b></div>`
       : '<div class="empty">Aucun compte enregistré.<br><br><button class="btn" onclick="setTab(\'comptes\')">Ajouter mes comptes</button></div>'}</div></section>`;
-  $('#main').innerHTML = `<div class="dash">${dashTop(mk)}<div class="heroRow">${heroPanel(mk)}${nextDuesPanel()}</div>${kc}<div class="dgrid c1">${healthPanel(mk)}</div><div class="dgrid a">${patri}${repart}</div><div class="dgrid b">${vs}${cats}${contrib}</div><div class="dgrid c2">${objectifs}${comptes}</div><div class="dgrid c1">${tx}</div></div>`;
+  const more = ui.more ? `<div class="dgrid c1">${healthPanel(mk)}</div><div class="dgrid a">${repart}${cats}</div><div class="dgrid b">${vs}${contrib}</div><div class="dgrid c1">${objectifs}</div>` : '';
+  $('#main').innerHTML = `<div class="dash">${dashTop(mk)}${heroPanel(mk)}${quickActions()}<div class="dgrid c2">${nextDuesPanel()}${monthCard(mk, tm, tp, !!tp)}</div><div class="dgrid c1">${patri}</div><div class="dgrid c2">${comptes}${tx}</div>
+    <button class="morebtn" onclick="ui.more=!ui.more;saveUi();render()">${ui.more?'Masquer les analyses':'Voir plus d’analyses'}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate(${ui.more?180:0}deg)"><path d="M6 9l6 6 6-6"/></svg></button>${more}</div>`;
 }
 
 /* ---------- Comptes ---------- */
-const ACC_KINDS = {courant:{l:'Compte courant',c:'#4FA3FF'}, epargne:{l:'Compte épargne',c:'#34D399'}, mobile:{l:'Mobile Money',c:'#FB923C'}, invest:{l:'Investissement',c:'#A78BFA'}, autre:{l:'Autre',c:'#8EA3B0'}};
+const ACC_KINDS = {courant:{l:'Compte courant',c:'#1768D2'}, epargne:{l:'Compte épargne',c:'#39B8FF'}, mobile:{l:'Mobile Money',c:'#0B9368'}, invest:{l:'Investissement',c:'#4C6A8F'}, autre:{l:'Autre',c:'#A9BAD0'}};
 const accKind = a => ACC_KINDS[a.kind] || ACC_KINDS.autre;
 const accExp = (a, upto) => (state.expenses||[]).filter(e=>e.acc===a.id && (!upto || (e.date||'')<=upto));
 const accTotal = upto => sum(state.accounts, a=>accBal(a,upto));
@@ -1808,9 +1954,8 @@ function alertsFor(mk){
   const o = {over:0, due:1, warn:2}; return out.sort((a,b)=>o[a.lvl]-o[b.lvl]);
 }
 function dashTop(mk){
-  const al = alertsFor(mk);
-  return `<div class="dtop"><div class="dacts"><button class="btn secondary sm" onclick="openReport()">Rapport mensuel</button><button class="btn secondary sm" onclick="setTab('echeancier')">Échéancier</button><button class="btn secondary sm" onclick="setTab('bilan')">Bilan annuel</button><button class="btn secondary sm" onclick="setTab('analyses')">Analyses et conseils</button><button class="btn secondary sm" onclick="openDueDays()">Échéances</button></div>
-    ${al.length ? `<section class="alerts" role="status" aria-label="Alertes">${al.map(a=>`<div class="al ${a.lvl}"><span class="ad"></span>${esc(a.t)}</div>`).join('')}</section>` : ''}</div>`;
+  const al = alertsFor(mk).slice(0,3);
+  return al.length ? `<section class="alerts" role="status" aria-label="Alertes">${al.map(a=>`<div class="al ${a.lvl}"><span class="ad"></span>${esc(a.t)}</div>`).join('')}</section>` : '';
 }
 function openDueDays(){
   const rows = state.categories.chargesFixes;
@@ -2280,7 +2425,7 @@ function renderEcheancier(){
         ${groups.length ? groups.map(([t,L])=>`<div class="sg"><div class="sgt">${t} <span>${L.length}</span></div>${L.map(i=>schedRow(i,mk)).join('')}</div>`).join('') : '<div class="empty">Aucune échéance. Indiquez le jour de paiement de vos charges, ajoutez une dette ou une date de paiement sur une phase de chantier.</div>'}</div></section>
     </div>`:''}
     ${ui.schedTab==='prev'?`<div class="dgrid c1"><section class="panel dc"><div class="panel-head"><div><h2>Prévisionnel de trésorerie sur 12 mois</h2><div class="sub">Revenus prévus, moins charges, mensualités de dettes et paiements de chantier. ${minBal.bal<0?'<b style="color:var(--neg)">Attention : solde négatif prévu en '+monthLong(minBal.k)+'.</b>':'Point bas prévu : '+fmt(minBal.bal)+' en '+monthLong(minBal.k)+'.'}</div></div></div><div class="panel-body">
-      ${chartSlot('fc', W=>linesChart(W, labels, tips, [{name:'Solde prévisionnel',color:'#4FA3FF',values:F.rows.map(r=>Math.round(r.bal))},{name:'Reste du mois',color:'#34D399',values:F.rows.map(r=>Math.round(r.net))}]))}
+      ${chartSlot('fc', W=>linesChart(W, labels, tips, [{name:'Solde prévisionnel',color:'var(--c1)',values:F.rows.map(r=>Math.round(r.bal))},{name:'Reste du mois',color:'var(--c2)',values:F.rows.map(r=>Math.round(r.net))}]))}
       <div class="tbl" style="margin-top:12px"><table class="bt"><thead><tr><th>Mois</th><th class="r">Revenus</th><th class="r">Charges</th><th class="r">Dettes</th><th class="r">Chantier</th><th class="r">Reste</th><th class="r">Solde</th></tr></thead><tbody>${F.rows.map(r=>`<tr><td>${monthLabel(r.k)}</td><td class="r num">${fmtN(r.rev)}</td><td class="r num">${fmtN(r.chg)}</td><td class="r num">${r.dets?fmtN(r.dets):'–'}</td><td class="r num">${r.chan?fmtN(r.chan):'–'}</td><td class="r num ${r.net<0?'neg':''}">${fmtN(r.net)}</td><td class="r num ${r.bal<0?'neg':''}"><b>${fmtN(r.bal)}</b></td></tr>`).join('')}</tbody></table></div>
       <div class="help" style="margin-top:8px">Solde de départ : ${fmt(F.start)} (fin du mois précédent). L’épargne reste dans votre patrimoine : elle n’est pas retirée du solde.</div></div></section></div>`:''}
     ${ui.schedTab==='dettes'?`<div class="dgrid c2">
@@ -2290,24 +2435,37 @@ function renderEcheancier(){
     </div>`:''}</div>`;
 }
 function nextDuesPanel(){
-  const L = upcoming(30).slice(0,4), late = L.filter(i=>i.st==='late').length;
+  const L = upcoming(30).slice(0,3), late = L.filter(i=>i.st==='late').length;
   return `<section class="panel dc nxt"><div class="panel-head"><div><h2>Prochaines échéances</h2><div class="sub">${late?late+' en retard · ':''}30 jours</div></div><a class="lnk" href="#" onclick="setTab('echeancier');return false">Échéancier ›</a></div><div class="panel-body">
     ${L.length ? L.map(i=>{ const [kl,kc] = KIND[i.kind]; return `<div class="nx ${i.st}"><div class="sd"><b>${+i.date.slice(8,10)}</b><span>${MS[+i.date.slice(5,7)-1]}</span></div><div class="sb"><div class="sl"><b>${esc(i.label)}</b></div><div class="ss"><i class="dotk" style="background:${kc}"></i>${kl}${i.st==='late'?' · <span class="sp bad">En retard</span>':''}</div></div><div class="sa num">${fmtN(i.amount)} F</div></div>`; }).join('') : '<div class="empty" style="padding:18px 0">Rien à payer dans les 30 prochains jours, ou aucun jour d’échéance renseigné.</div>'}</div></section>`;
 }
 function heroPanel(mk){
-  const d = anaData(mk), hasAcc = state.accounts.length>0;
-  const ser = hasAcc ? accSeries('12', mk).map(s=>s.total) : epargneSeries().filter(s=>s.mois<=mk).slice(-12).map(s=>s.cumul.both);
-  const lo = Math.min(...ser,0), hi = Math.max(...ser,1), W = 300, H = 90, n = Math.max(1,ser.length-1);
-  const pts = ser.map((v,i)=>[i/n*W, H-6-(v-lo)/(hi-lo||1)*(H-18)]), line = pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-  const gain = ser.length>1 && ser[0]>0 ? (ser[ser.length-1]-ser[0])/ser[0]*100 : null;
-  const mini = (l,v,c) => `<div><span><i style="background:${c}"></i>${l}</span><b class="num">${fmtN(v)} F</b></div>`;
-  return `<section class="hero"><div class="hero-grid"></div><div class="hero-l"><div class="hero-k">Patrimoine net</div><div class="hero-v num" data-count="${Math.round(d.net)}">${fmtN(d.net)}<small>FCFA</small></div>
-    <div class="hero-d">${gain==null?'Évolution sur 12 mois disponible bientôt':(gain>=0?'▲ +':'▼ ')+Math.abs(gain).toFixed(1).replace('.',',')+' % sur 12 mois'}</div>
-    <div class="hero-mini">${mini('Liquidités',d.cash,'#2ED3FF')}${mini('Épargne',d.savings,'#34D399')}${mini('Investi',d.invest,'#A78BFA')}${mini('Dettes',d.debt,'#FB7185')}</div></div>
-    <svg class="hero-r" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ED3FF" stop-opacity=".45"/><stop offset="1" stop-color="#2ED3FF" stop-opacity="0"/></linearGradient></defs>
-      ${ser.length>1 && Math.max(...ser)>Math.min(...ser)?`<path d="${line} L${W},${H} L0,${H} Z" fill="url(#hg)"/><path d="${line}" fill="none" stroke="#7FE3FF" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`:''}</svg></section>`;
+  const d = anaData(mk), prevK = prevMois(mk), hasAcc = state.accounts.length>0;
+  const v0 = hasAcc ? accTotal(prevK+'-31') : null, gain = v0>0 ? (accTotal(mk+'-31')-v0)/v0*100 : null;
+  const st = (l,v) => `<div><span>${l}</span><b class="num">${fmtN(v)} F</b></div>`;
+  return `<section class="hero"><div class="hero-k">Patrimoine net</div><div class="hero-v num" data-count="${Math.round(d.net)}">${fmtN(d.net)}<small>FCFA</small></div>
+    <div class="hero-d">${gain==null||Math.abs(gain)<0.05?'Votre patrimoine au '+fullDate(todayStr()):(gain>=0?'▲ +':'▼ ')+Math.abs(gain).toFixed(1).replace('.',',')+' % ce mois-ci'}</div>
+    <div class="hero-stats">${st('Liquidités',d.cash)}${st('Épargne',d.savings)}${st('Dettes',d.debt)}</div></section>`;
 }
-
+function quickActions(){
+  const q = (ic,l,fn) => `<button class="qa-b" onclick="${fn}"><span>${ic}</span>${l}</button>`;
+  return `<div class="qa">${q(dic('coins'),'Dépense','openQuickAdd()')}${q(icon('echeancier'),'Échéancier',"setTab('echeancier')")}${q(icon('comptes'),'Comptes',"setTab('comptes')")}${q(icon('analyses'),'Analyses',"setTab('analyses')")}${q(dic('cog'),'Plus','openMore()')}</div>`;
+}
+function monthCard(mk, tm, tp, hasPrev){
+  const row = (l,v,c,dh) => `<div class="mo-r"><span class="mo-d" style="background:${c}"></span><div class="mo-l">${l}</div><div class="mo-v num">${v<0?'−':''}${fmtN(Math.abs(v))} <small>F</small></div><div class="mo-dl">${dh}</div></div>`;
+  return `<section class="panel dc"><div class="panel-head"><div><h2>${monthLong(mk)}</h2><div class="sub">Résumé du mois</div></div><a class="lnk" href="#" onclick="openReport();return false">Rapport ›</a></div><div class="panel-body">
+    ${row('Revenus', tm.revenus, 'var(--c1)', deltaHtml(tp?pctChange(tm.revenus,tp.revenus):null,true,hasPrev))}
+    ${row('Dépenses', tm.charges, 'var(--c3)', deltaHtml(tp?pctChange(tm.charges,tp.charges):null,false,hasPrev))}
+    ${row('Épargne', tm.epargne, 'var(--c2)', deltaHtml(tp?pctChange(tm.epargne,tp.epargne):null,true,hasPrev))}
+    ${row('Solde disponible', tm.reste, tm.reste<0?'var(--neg)':'var(--pos)', deltaHtml(tp?pctChange(tm.reste,tp.reste):null,true,hasPrev))}</div></section>`;
+}
+function openMore(){
+  const it = [[icon('charges'),'Charges',()=>setTab('charges')],[icon('epargne'),'Épargne',()=>setTab('epargne')],[icon('projets'),'Projets',()=>setTab('projets')],[icon('bilan'),'Bilan annuel',()=>setTab('bilan')],
+    [dic('card'),'Rapport mensuel',()=>openReport()],[icon('echeancier'),'Jours d’échéance',()=>openDueDays()],[dic('tag'),'Catégories',()=>openCategoryManager()],[dic('coins'),'Affectation aux comptes',()=>openAffect()],
+    [dic('cog'),'Paramètres',()=>openSettings()],[dic('target'),'Thème clair / sombre',()=>toggleTheme()],[dic('wallet'),'Se déconnecter',()=>signOut()]];
+  const mo = openModal(`<h3>Menu</h3><div class="moregrid">${it.map((x,i)=>`<button data-i="${i}"><span>${x[0]}</span>${x[1]}</button>`).join('')}</div>`);
+  mo.qa('[data-i]').forEach(b=>b.onclick=()=>{ mo.close(); it[b.dataset.i][2](); });
+}
 function animateCounts(){
   if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('.hero-v[data-count], .kc .val').forEach(el=>{
@@ -2323,7 +2481,7 @@ function renderBanner(){
 function render(){
   pendingCharts = [];
   const home = ui.tab==='synthese';
-  $('#pageTitle').textContent = home ? 'Bonjour'+(currentUser?' '+currentUser:'')+' 👋' : TITLES[ui.tab];
+  $('#pageTitle').textContent = home ? 'Bonjour'+(currentUser?' '+currentUser:'') : TITLES[ui.tab];
   $('#pageSub').textContent = home ? "Voici un aperçu des finances du foyer aujourd'hui." : '';
   $('#searchBox').style.display = home ? '' : 'none';
   $('#topMonth').innerHTML = (home||ui.tab==='echeancier') && pickMonth() ? `<select id="monthSel" aria-label="Mois">${sortedMonths().map(x=>`<option value="${x.mois}" ${x.mois===pickMonth()?'selected':''}>${monthLabel(x.mois)}</option>`).join('')}</select>` : ''; bindMonthSel();
@@ -2708,8 +2866,8 @@ function boot(){
   const navHtml = '<div class="nsec">Gestion financière</div>' + TABS.map(([k,l])=>`<button data-tab="${k}" onclick="setTab('${k}')">${icon(k)}<span>${NL[k]||l}</span></button>`).join('')
     + `<div class="nsec">Paramètres</div><button onclick="openCategoryManager()">${dic('tag')}<span>Catégories</span></button><button onclick="openAffect()">${dic('card')}<span>Affectation aux comptes</span></button><button onclick="openSettings()">${dic('cog')}<span>Paramètres</span></button>`;
   $('#nav').innerHTML = navHtml;
-  const tbs = TABS.filter(t=>!['bilan','analyses','echeancier'].includes(t[0])).map(([k,l])=>`<button data-tab="${k}" onclick="setTab('${k}')">${icon(k)}<span>${l}</span></button>`);
-  tbs.splice(2,0,'<button class="plus" onclick="openQuickAdd()" aria-label="Nouvelle opération"><span class="fab">+</span></button>');
+  const tb = (k,l) => `<button data-tab="${k}" onclick="setTab('${k}')">${icon(k)}<span>${l}</span></button>`;
+  const tbs = [tb('synthese','Accueil'), tb('depenses','Dépenses'), '<button class="plus" onclick="openQuickAdd()" aria-label="Nouvelle opération"><span class="fab">+</span></button>', tb('echeancier','Échéancier'), `<button onclick="openMore()">${dic('cog')}<span>Menu</span></button>`];
   $('#tabbar').innerHTML = tbs.join('');
   document.querySelectorAll('img.logo-img').forEach(i=>{ i.src = LOGO; });
   $('#yearSel').onchange = e=>{ ui.year = e.target.value; ui.month = null; saveUi(); render(); };
